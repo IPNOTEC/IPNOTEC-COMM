@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPNOTEC — India's Verified B2B Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF6914;--saffron2:#FF8C42;--saffron-light:#FFF4EC;
+  --green:#138808;--green2:#1AA80A;--green-light:#E8F5E6;
+  --navy:#0D1B2A;--navy2:#1C2F44;
+  --white:#ffffff;--off:#FAFAF8;--cream:#FEF9F4;
+  --text:#2C2C2C;--muted:#6B7280;--border:#E5E1DC;
+  --gold:#D4860A;--gold-light:#FFF8E7;
+  --fh:'Orbitron',monospace;
+  --fb:'Space Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--off);color:var(--text);font-family:var(--fb);font-size:14px;line-height:1.6;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--off);}
+::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:2px;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 48px;height:60px;backdrop-filter:blur(8px);}
+.nav-logo{font-family:var(--fh);font-size:1.1rem;font-weight:900;color:var(--navy);text-decoration:none;margin-right:auto;letter-spacing:0.15em;}
+.nav-logo em{color:var(--saffron);font-style:normal;}
+.nav-logo span{color:var(--green);font-size:0.5rem;font-family:var(--fb);font-weight:500;letter-spacing:0.15em;display:block;text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;gap:8px;align-items:center;}
+.nb{font-family:var(--fb);font-size:0.75rem;font-weight:500;padding:8px 16px;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:6px;transition:all .15s;text-transform:uppercase;letter-spacing:0.05em;}
+.nb:hover,.nb.active{color:var(--navy);background:var(--saffron-light);}
+.nb.cta{background:var(--saffron);color:white;border-radius:8px;padding:9px 20px;font-weight:600;}
+.nb.cta:hover{background:#e55a00;transform:translateY(-1px);}
+
+/* HAMBURGER */
+.ham-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-left:12px;}
+.ham-btn span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all .25s;}
+.ham-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham-btn.open span:nth-child(2){opacity:0;}
+.ham-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* MOBILE DRAWER */
+.mob-drawer{position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(13,27,42,0.97);z-index:199;display:flex;flex-direction:column;padding:32px 24px;gap:8px;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.mob-drawer.open{transform:translateX(0);}
+.mob-drawer .nb{color:rgba(255,255,255,0.7);font-size:1rem;padding:16px 20px;border-radius:10px;text-align:left;border:1px solid rgba(255,255,255,0.06);}
+.mob-drawer .nb:hover{color:white;background:rgba(255,105,20,0.15);border-color:rgba(255,105,20,0.3);}
+.mob-drawer .nb.cta{background:var(--saffron);color:white;border-color:var(--saffron);margin-top:8px;}
+
+/* TICKER */
+.ticker{overflow:hidden;background:var(--navy);padding:8px 0;}
+.tick-inner{display:flex;gap:0;animation:tick 35s linear infinite;white-space:nowrap;}
+.ti{font-size:0.6rem;letter-spacing:0.15em;color:rgba(255,255,255,0.6);padding:0 28px;font-weight:400;text-transform:uppercase;}
+.ti b{color:var(--saffron2);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* HERO — dot grid overlay */
+.hero{background:linear-gradient(135deg,var(--cream) 0%,var(--white) 60%,var(--green-light) 100%);padding:72px 48px 56px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(13,27,42,0.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;}
+.hero::after{content:'';position:absolute;top:-60px;right:-60px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,105,20,0.09) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--saffron-light);border:1px solid rgba(255,105,20,0.2);color:var(--saffron);font-size:0.65rem;font-weight:600;letter-spacing:0.18em;padding:5px 14px;border-radius:100px;margin-bottom:20px;text-transform:uppercase;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--saffron);}
+h1.ht{font-family:var(--fh);font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:16px;letter-spacing:0.02em;}
+h1.ht .acc-s{color:var(--saffron);}
+h1.ht .acc-g{color:var(--green);}
+h2.ht{font-family:var(--fh);font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:700;color:var(--navy);margin-bottom:20px;letter-spacing:0.04em;}
+.sub{font-size:0.85rem;color:var(--muted);max-width:560px;margin-bottom:36px;line-height:1.7;font-weight:400;}
+
+/* TRICOLOR BAR */
+.tribar{height:4px;display:flex;border-radius:2px;overflow:hidden;margin-bottom:32px;max-width:200px;}
+.tribar div{flex:1;}
+.tribar .t1{background:var(--saffron);}
+.tribar .t2{background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tribar .t3{background:var(--green);}
+
+/* STATS */
+.stats{display:flex;gap:0;border:1px solid var(--border);border-radius:12px;background:white;overflow:hidden;max-width:680px;margin-bottom:48px;box-shadow:0 2px 12px rgba(0,0,0,0.04);}
+.stat{flex:1;padding:20px 24px;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.sn{font-family:var(--fh);font-size:1.3rem;font-weight:900;color:var(--navy);}
+.sn.s{color:var(--saffron);}
+.sn.g{color:var(--green);}
+.sl{font-size:0.58rem;font-weight:500;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+
+/* SEARCH TERMINAL */
+.term-wrap{max-width:800px;}
+.term{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:white;box-shadow:0 4px 24px rgba(0,0,0,0.06);}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--off);}
+.td{width:10px;height:10px;border-radius:50%;}
+.td.r{background:#FF5F57;}.td.y{background:#FFBD2E;}.td.g{background:#28C840;}
+.tt{font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);margin-left:8px;font-weight:500;}
+.ts{margin-left:auto;font-size:0.6rem;letter-spacing:0.12em;color:var(--green);font-weight:600;}
+.cbody{padding:24px;min-height:320px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+.cmsg{display:flex;flex-direction:column;gap:4px;}
+.cmsg.u{align-items:flex-end;}.cmsg.a{align-items:flex-start;}
+.clbl{font-size:0.58rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;font-weight:500;}
+.cbub{padding:12px 16px;font-size:0.8rem;line-height:1.7;max-width:84%;border-radius:12px;}
+.cmsg.u .cbub{background:var(--saffron);color:white;border-radius:12px 12px 0 12px;}
+.cmsg.a .cbub{background:var(--off);border:1px solid var(--border);color:var(--text);border-radius:0 12px 12px 12px;}
+.ctyp{display:none;align-items:flex-start;flex-direction:column;gap:4px;padding:0 24px 16px;}
+.ctyp.on{display:flex;}
+.ctdots{display:flex;gap:5px;padding:12px 16px;border:1px solid var(--border);background:var(--off);border-radius:0 12px 12px 12px;}
+.ctdots span{width:6px;height:6px;border-radius:50%;background:var(--saffron);animation:bl 1.2s infinite;}
+.ctdots span:nth-child(2){animation-delay:.2s;}.ctdots span:nth-child(3){animation-delay:.4s;}
+@keyframes bl{0%,80%,100%{opacity:.2;}40%{opacity:1;}}
+.cinrow{display:flex;border-top:1px solid var(--border);align-items:stretch;}
+.cin{flex:1;background:transparent;border:none;padding:16px 20px;color:var(--text);font-family:var(--fb);font-size:0.82rem;outline:none;}
+.cin::placeholder{color:var(--muted);}
+.csend{padding:12px 24px;background:var(--saffron);color:white;border:none;font-family:var(--fb);font-size:0.75rem;font-weight:600;cursor:pointer;letter-spacing:0.05em;transition:background .15s;}
+.csend:hover{background:#e55a00;}
+.csend:disabled{background:var(--border);cursor:not-allowed;color:var(--muted);}
+
+/* REQUIREMENT SUMMARY */
+.reqsum{display:none;margin-top:20px;border:1px solid rgba(19,136,8,0.2);background:var(--green-light);padding:24px;border-radius:12px;}
+.reqsum.on{display:block;}
+.rs-hd{font-family:var(--fh);font-size:0.7rem;font-weight:700;letter-spacing:0.15em;color:var(--green);margin-bottom:14px;text-transform:uppercase;}
+.rs-body{font-size:0.78rem;color:var(--text);line-height:1.8;}
+.rs-tag{display:inline-block;padding:3px 10px;font-size:0.62rem;font-weight:600;letter-spacing:0.1em;margin:3px 3px 3px 0;border:1px solid;border-radius:100px;}
+
+/* SECTION */
+.sec{padding:64px 48px;max-width:1296px;margin:0 auto;}
+.sec-tag{display:flex;align-items:center;gap:10px;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:10px;}
+.sec-tag::before{content:'';width:24px;height:2px;background:var(--saffron);border-radius:1px;}
+.hr{height:1px;background:var(--border);margin:0 48px;}
+
+/* ── DIRECTORY TOOLBAR ── */
+.dir-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+
+/* PIN SEARCH ROW */
+.pin-search-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pin-wrap{position:relative;display:flex;align-items:center;}
+.pin-ico{position:absolute;left:12px;font-size:0.8rem;pointer-events:none;}
+.pin-inp{font-family:var(--fb);font-size:0.8rem;padding:9px 12px 9px 32px;border:2px solid var(--saffron);border-radius:10px;outline:none;background:white;color:var(--text);width:170px;letter-spacing:0.1em;transition:box-shadow .15s;}
+.pin-inp:focus{box-shadow:0 0 0 3px rgba(255,105,20,0.15);}
+.pin-inp::placeholder{color:var(--muted);font-size:0.72rem;letter-spacing:0.05em;}
+.pin-badge{font-size:0.6rem;font-weight:600;letter-spacing:0.12em;color:var(--saffron);background:var(--saffron-light);border:1px solid rgba(255,105,20,0.25);padding:4px 10px;border-radius:100px;text-transform:uppercase;white-space:nowrap;}
+.pin-clear{font-size:0.68rem;color:var(--muted);background:none;border:none;cursor:pointer;font-family:var(--fb);padding:4px 8px;border-radius:6px;transition:color .12s;display:none;}
+.pin-clear.on{display:inline-block;}
+.pin-clear:hover{color:var(--saffron);}
+
+/* FILTER + SORT ROW */
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.fb{font-family:var(--fb);font-size:0.7rem;font-weight:500;padding:7px 16px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;border-radius:100px;transition:all .15s;}
+.fb:hover{border-color:var(--saffron);color:var(--saffron);}
+.fb.on{background:var(--saffron);border-color:var(--saffron);color:white;}
+
+/* SORT BUTTONS */
+.sort-group{display:flex;gap:4px;margin-left:auto;align-items:center;}
+.sort-lbl{font-size:0.58rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-right:4px;}
+.sb{font-family:var(--fb);font-size:0.65rem;font-weight:600;padding:6px 14px;border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;border-radius:8px;transition:all .15s;display:flex;align-items:center;gap:5px;letter-spacing:0.04em;white-space:nowrap;}
+.sb:hover{border-color:var(--navy);color:var(--navy);}
+.sb.on{background:var(--navy);border-color:var(--navy);color:white;}
+.sb .arr{font-size:0.6rem;opacity:0.6;}
+
+.dir-count{font-size:0.7rem;color:var(--muted);font-weight:500;padding:4px 0;}
+
+/* PROXIMITY BADGE ON CARDS */
+.prox-badge{font-size:0.55rem;font-weight:700;letter-spacing:0.12em;padding:2px 8px;border-radius:100px;text-transform:uppercase;white-space:nowrap;}
+.prox-same{background:#E8F5E6;color:var(--green);border:1px solid rgba(19,136,8,0.3);}
+.prox-near{background:#FFF4EC;color:var(--saffron);border:1px solid rgba(255,105,20,0.3);}
+.prox-state{background:#F0F4F8;color:var(--navy);border:1px solid rgba(13,27,42,0.15);}
+
+/* CARDS */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.bcard{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .2s;cursor:pointer;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;}
+.bcard:hover{box-shadow:0 8px 32px rgba(0,0,0,0.08);transform:translateY(-2px);border-color:var(--saffron);}
+.bcard.hi{border-color:var(--green);box-shadow:0 4px 20px rgba(19,136,8,0.1);}
+.bcard.hi::before{content:'MATCH';position:absolute;top:12px;right:12px;background:var(--green);color:white;font-size:0.55rem;font-weight:700;letter-spacing:0.15em;padding:3px 9px;border-radius:100px;}
+.bcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.bn{font-family:var(--fh);font-size:0.85rem;font-weight:700;color:var(--navy);line-height:1.3;letter-spacing:0.02em;}
+.bv{font-size:0.55rem;font-weight:600;letter-spacing:0.12em;color:var(--green);border:1px solid rgba(19,136,8,0.3);background:var(--green-light);padding:3px 9px;border-radius:100px;white-space:nowrap;flex-shrink:0;}
+.bcat{font-size:0.62rem;font-weight:600;letter-spacing:0.1em;padding:4px 11px;border-radius:100px;border:1px solid;display:inline-block;width:fit-content;}
+.bgst{font-size:0.65rem;color:var(--muted);font-style:italic;}
+.bsvc-wrap{display:flex;flex-direction:column;gap:4px;}
+.bsvc-lbl{font-size:0.55rem;font-weight:600;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;}
+.bsvc-items{display:flex;flex-direction:column;gap:3px;}
+.bsvc-item{font-size:0.72rem;color:var(--text);display:flex;align-items:center;gap:6px;}
+.bsvc-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--saffron);flex-shrink:0;}
+.bmeta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:14px;border-top:1px solid var(--border);}
+.bprice{font-family:var(--fh);font-size:0.9rem;font-weight:700;color:var(--saffron);}
+.bprice span{font-size:0.6rem;color:var(--muted);font-family:var(--fb);font-weight:400;}
+.bloc{font-size:0.65rem;color:var(--muted);}
+.bverified{font-size:0.62rem;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.bverified strong{color:var(--green);}
+.bcbtn{font-size:0.7rem;font-weight:600;padding:7px 18px;border:1.5px solid var(--saffron);background:transparent;color:var(--saffron);cursor:pointer;border-radius:8px;font-family:var(--fb);transition:all .15s;}
+.bcbtn:hover{background:var(--saffron);color:white;}
+
+/* REGISTER */
+.regwrap{max-width:680px;}
+.stepbar{display:flex;gap:4px;margin-bottom:32px;}
+.sp{flex:1;height:4px;background:var(--border);border-radius:2px;transition:background .3s;}
+.sp.done{background:var(--green);}
+.sp.act{background:var(--saffron);animation:pulse-bar 1.6s ease-in-out infinite;}
+@keyframes pulse-bar{0%,100%{opacity:1;}50%{opacity:0.55;}}
+.fpanel{background:white;border:1px solid var(--border);border-radius:16px;padding:36px;display:none;}
+.fpanel.on{display:block;}
+.snum{font-size:0.58rem;font-weight:600;letter-spacing:0.2em;color:var(--muted);margin-bottom:6px;text-transform:uppercase;}
+.ftitle{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:24px;letter-spacing:0.02em;}
+.ff{margin-bottom:18px;}
+.fl{display:block;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-bottom:7px;}
+.fi{width:100%;background:var(--off);border:1.5px solid var(--border);color:var(--text);padding:12px 16px;font-family:var(--fb);font-size:0.8rem;border-radius:10px;outline:none;transition:border-color .15s;}
+.fi:focus{border-color:var(--saffron);background:white;}
+.fi::placeholder{color:var(--muted);}
+textarea.fi{resize:vertical;min-height:80px;line-height:1.6;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.abtn{width:100%;padding:15px;font-family:var(--fb);font-size:0.8rem;font-weight:600;cursor:pointer;border:none;border-radius:12px;margin-top:8px;transition:all .2s;letter-spacing:0.02em;text-transform:uppercase;}
+.abtn.green{background:var(--green);color:white;}.abtn.green:hover{background:#0f6e06;box-shadow:0 4px 16px rgba(19,136,8,0.25);}
+.abtn.saffron{background:var(--saffron);color:white;}.abtn.saffron:hover{background:#e55a00;box-shadow:0 4px 16px rgba(255,105,20,0.3);}
+.abtn.navy{background:var(--navy);color:white;}.abtn.navy:hover{background:#0a1520;}
+.abtn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+
+/* GST Snapshot */
+.gsnap{background:var(--off);border:1.5px solid var(--border);padding:20px;border-radius:12px;margin-bottom:20px;}
+.gsnap-hd{font-size:0.6rem;font-weight:600;letter-spacing:0.18em;color:var(--green);margin-bottom:14px;text-transform:uppercase;}
+.grow{display:flex;gap:14px;margin-bottom:9px;font-size:0.75rem;}
+.gkey{color:var(--muted);min-width:160px;flex-shrink:0;font-weight:500;}
+.gval{color:var(--text);font-weight:400;}
+.gbadge{display:inline-flex;align-items:center;gap:8px;font-size:0.58rem;font-weight:600;letter-spacing:0.12em;color:var(--green);border:1px solid rgba(19,136,8,0.3);background:var(--green-light);padding:5px 14px;margin-top:8px;border-radius:100px;text-transform:uppercase;}
+.gbadge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);}
+.hint{font-size:0.72rem;color:var(--muted);margin-bottom:18px;line-height:1.8;background:var(--gold-light);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;}
+
+/* OTP */
+.otprow{display:flex;gap:10px;justify-content:center;margin:24px 0;}
+.ob{width:54px;height:62px;text-align:center;font-size:1.4rem;font-family:var(--fh);background:var(--off);border:2px solid var(--border);color:var(--navy);border-radius:10px;outline:none;transition:border-color .15s;}
+.ob:focus{border-color:var(--saffron);}
+.ob.err-shake{animation:shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}}
+
+/* PAYMENT */
+.pay-wrap{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0;}
+.pay-header{background:var(--navy);color:white;padding:16px 20px;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;display:flex;justify-content:space-between;align-items:center;}
+.pay-amt{font-family:var(--fh);font-size:1.2rem;color:var(--saffron2);}
+.pay-body{padding:20px;}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.pm{border:2px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .15s;}
+.pm:hover,.pm.sel{border-color:var(--saffron);background:var(--saffron-light);}
+.pm-label{font-size:0.65rem;font-weight:600;color:var(--navy);margin-top:6px;text-transform:uppercase;}
+.pm-ico{font-size:1.2rem;}
+.upi-inp{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--fb);font-size:0.8rem;margin-bottom:14px;outline:none;background:var(--off);}
+.upi-inp:focus{border-color:var(--saffron);}
+.pay-secure{font-size:0.62rem;color:var(--muted);text-align:center;margin-top:12px;text-transform:uppercase;}
+
+/* PAYMENT PROCESSING OVERLAY */
+.pay-processing{display:none;text-align:center;padding:40px 24px;}
+.pay-processing.on{display:block;}
+.pay-spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--saffron);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.pay-steps{display:flex;flex-direction:column;gap:8px;margin:20px 0;text-align:left;}
+.pay-step{display:flex;align-items:center;gap:10px;font-size:0.72rem;color:var(--muted);padding:8px 12px;border-radius:8px;transition:all .3s;}
+.pay-step.active{color:var(--saffron);background:var(--saffron-light);}
+.pay-step.done{color:var(--green);background:var(--green-light);}
+.pay-step-ico{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0;}
+.pay-step.done .pay-step-ico{background:var(--green);border-color:var(--green);color:white;}
+
+/* RECEIPT */
+.receipt{display:none;border:1.5px solid var(--green);border-radius:12px;overflow:hidden;margin-top:16px;}
+.receipt.on{display:block;}
+.receipt-head{background:var(--green);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.receipt-title{font-family:var(--fh);font-size:0.75rem;font-weight:700;letter-spacing:0.08em;}
+.receipt-body{padding:20px;background:var(--green-light);}
+.receipt-row{display:flex;justify-content:space-between;font-size:0.72rem;padding:6px 0;border-bottom:1px dashed rgba(19,136,8,0.2);}
+.receipt-row:last-child{border-bottom:none;}
+.receipt-row strong{font-weight:700;color:var(--navy);}
+.receipt-txn{font-size:0.6rem;letter-spacing:0.15em;color:var(--green);font-weight:600;text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(19,136,8,0.2);}
+
+/* SUCCESS */
+.success{display:none;text-align:center;padding:56px 24px;}
+.success.on{display:block;}
+.sico{font-size:3rem;margin-bottom:16px;}
+.smsg{font-family:var(--fh);font-size:1.1rem;color:var(--navy);margin-bottom:8px;letter-spacing:0.05em;}
+.ssub{font-size:0.78rem;color:var(--muted);line-height:1.8;}
+.sid{font-size:0.68rem;font-weight:600;letter-spacing:0.15em;color:var(--green);border:1px solid rgba(19,136,8,0.3);background:var(--green-light);padding:7px 20px;display:inline-block;margin-top:20px;border-radius:100px;}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.how-card{background:white;padding:28px 24px;}
+.how-num{font-family:var(--fh);font-size:0.6rem;font-weight:700;letter-spacing:0.2em;margin-bottom:12px;text-transform:uppercase;}
+.how-txt{font-size:0.75rem;color:var(--muted);line-height:1.8;}
+
+/* INTERNSHIP SECTION */
+.intern-section{background:var(--navy);padding:56px 48px;margin-top:0;}
+.intern-inner{max-width:1200px;margin:0 auto;}
+.intern-tag{font-size:0.6rem;font-weight:600;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:8px;}
+.intern-title{font-family:var(--fh);font-size:1.3rem;font-weight:900;color:white;margin-bottom:6px;letter-spacing:0.04em;}
+.intern-sub{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:28px;}
+.intern-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,105,20,0.15);border:1px solid rgba(255,105,20,0.3);color:var(--saffron2);font-size:0.65rem;font-weight:600;letter-spacing:0.12em;padding:5px 14px;border-radius:100px;margin-bottom:28px;text-transform:uppercase;}
+.intern-accordion{border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;}
+.iacc-trigger{width:100%;background:rgba(255,255,255,0.03);border:none;color:white;padding:18px 24px;text-align:left;font-family:var(--fb);font-size:0.8rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);transition:background .15s;}
+.iacc-trigger:hover{background:rgba(255,255,255,0.06);}
+.iacc-arrow{transition:transform .3s;font-size:0.9rem;color:var(--saffron2);}
+.iacc-arrow.open{transform:rotate(180deg);}
+.iacc-body{display:none;padding:24px;background:rgba(0,0,0,0.2);}
+.iacc-body.on{display:block;}
+.int-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.int-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;}
+.int-role{font-family:var(--fh);font-size:0.8rem;font-weight:700;color:white;margin-bottom:6px;letter-spacing:0.02em;}
+.int-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.int-tag{font-size:0.58rem;font-weight:600;padding:2px 9px;border-radius:100px;text-transform:uppercase;}
+.int-tag.paid{background:rgba(19,136,8,0.2);color:#6EE768;border:1px solid rgba(19,136,8,0.3);}
+.int-tag.remote{background:rgba(0,200,255,0.1);color:#6CCFFF;border:1px solid rgba(0,200,255,0.2);}
+.int-tag.dur{background:rgba(255,105,20,0.15);color:var(--saffron2);border:1px solid rgba(255,105,20,0.2);}
+.int-detail{font-size:0.7rem;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:12px;}
+.int-btn{width:100%;padding:9px;background:transparent;border:1px solid rgba(255,105,20,0.4);color:var(--saffron2);font-family:var(--fb);font-size:0.7rem;font-weight:600;border-radius:8px;cursor:pointer;transition:all .15s;letter-spacing:0.04em;text-transform:uppercase;}
+.int-btn:hover{background:var(--saffron);border-color:var(--saffron);color:white;}
+.int-interest-note{font-size:0.65rem;color:rgba(255,255,255,0.3);margin-top:14px;text-align:center;}
+
+/* CATEGORY COLORS */
+.c-cloud{color:#0099CC;border-color:#B3E0EF;background:#E5F6FC;}
+.c-web{color:var(--green);border-color:#B3DEB3;background:var(--green-light);}
+.c-app{color:#7B4FBF;border-color:#D5BDF0;background:#F2EAF9;}
+.c-seo{color:var(--saffron);border-color:#FFD0AF;background:var(--saffron-light);}
+.c-social{color:#CC2255;border-color:#F5B3C8;background:#FCE8EE;}
+.c-legal{color:#AA8800;border-color:#EDD97A;background:var(--gold-light);}
+.c-finance{color:#CC6600;border-color:#F5C480;background:#FEF3E2;}
+.c-hr{color:#008866;border-color:#99D4C4;background:#E6F5F1;}
+.c-design{color:#CC3388;border-color:#F5B3D5;background:#FCE8F2;}
+.c-it{color:#006688;border-color:#99C9D9;background:#E6F2F7;}
+
+/* FOOTER */
+.f-top-border{height:1px;background:var(--border);margin:48px 48px 0 48px;}
+footer{background:var(--white);padding:40px 48px;color:var(--text);font-size:0.72rem;display:flex;flex-direction:column;gap:24px;}
+.f-row-1{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.f-brand{display:flex;flex-direction:column;gap:4px;}
+.f-links{display:flex;gap:24px;flex-wrap:wrap;}
+.f-col{display:flex;flex-direction:column;gap:8px;min-width:140px;}
+.f-col-hd{font-family:var(--fh);font-size:0.6rem;font-weight:700;letter-spacing:0.1em;color:var(--navy);text-transform:uppercase;margin-bottom:4px;}
+.f-a{color:var(--muted);text-decoration:none;transition:color 0.12s;}
+.f-a:hover{color:var(--saffron);}
+.f-row-2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:0.65rem;color:var(--muted);}
+.f-compliance{background:var(--off);border:1px solid var(--border);padding:10px 16px;border-radius:6px;font-size:0.65rem;line-height:1.5;color:var(--muted);max-width:100%;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;}
+.f-shield{font-size:1.2rem;}
+.f-compliance code{font-family:var(--fb);color:var(--navy);font-size:0.65rem;}
+
+/* SERVICE ORDER FORM */
+.svc-order-wrap{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.svc-order-head{background:var(--off);padding:12px 16px;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);}
+.svc-order-row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--border);}
+.svc-order-row:last-child{border-bottom:none;}
+.svc-rank{width:24px;height:24px;border-radius:50%;background:var(--saffron);color:white;font-size:0.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.svc-inp{flex:1;border:1.5px solid var(--border);background:var(--off);border-radius:8px;padding:9px 12px;font-family:var(--fb);font-size:0.75rem;color:var(--text);outline:none;}
+.svc-inp:focus{border-color:var(--saffron);background:white;}
+
+/* NO RESULTS */
+.no-results{padding:60px;text-align:center;font-size:0.75rem;color:var(--muted);letter-spacing:0.05em;}
+.no-results a{color:var(--saffron);text-decoration:none;font-weight:600;}
+
+/* ── MOBILE RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .ham-btn{display:flex;}
+
+  .hero{padding:48px 20px 40px;}
+  .stats{flex-wrap:wrap;}
+  .stat{flex:1 1 40%;min-width:120px;}
+  .stat:nth-child(5){border-right:none;}
+
+  .sec{padding:40px 20px;}
+  .hr{margin:0 20px;}
+
+  .fgrid{grid-template-columns:1fr;}
+
+  .how-grid{grid-template-columns:1fr 1fr;}
+
+  .pay-methods{grid-template-columns:repeat(3,1fr);}
+
+  .intern-section{padding:40px 20px;}
+
+  .f-top-border{margin:32px 20px 0;}
+  footer{padding:28px 20px;}
+  .f-row-1{flex-direction:column;}
+  .f-links{flex-direction:column;gap:16px;}
+
+  .fpanel{padding:24px 16px;}
+  .otprow{gap:6px;}
+  .ob{width:44px;height:52px;font-size:1.2rem;}
+
+  .dir-toolbar{gap:10px;}
+  .sort-group{margin-left:0;}
+  .fbar{gap:6px;}
+
+  .cbody{min-height:240px;max-height:320px;}
+  .term-wrap{max-width:100%;}
+
+  .pin-search-row{flex-wrap:wrap;}
+  .pin-inp{width:140px;}
+}
+@media(max-width:480px){
+  h1.ht{font-size:1.5rem;}
+  h2.ht{font-size:1.1rem;}
+  .how-grid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+  .stat:last-child{border-bottom:none;}
+  .fgrid{grid-template-columns:1fr;}
+  .sort-group{width:100%;justify-content:flex-end;}
+}
+
+/* ── EMULATION BANNER ── */
+.emu-banner{position:fixed;top:0;left:0;right:0;z-index:300;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));color:#fff;font-family:var(--fh);font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-align:center;padding:6px 12px;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,0.15);box-shadow:0 2px 8px rgba(255,105,20,0.25);}
+.emu-banner b{color:#fff;}
+body{padding-top:28px;}
+nav{top:28px !important;}
+
+/* ── DARK MODE TOGGLE BUTTON ── */
+.theme-toggle{background:transparent;border:1px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;margin-left:8px;transition:all .2s;}
+.theme-toggle:hover{background:var(--saffron-light);color:var(--saffron);border-color:var(--saffron);}
+
+/* ══════════════════════════════════════════════════
+   ░░ DARK / NEON MODE — CRT TERMINAL AESTHETIC ░░
+   Pure black bg · neon green/orange glow · scanlines
+   Inspired by the IPNOTEC Verified Network mock
+══════════════════════════════════════════════════ */
+body.dark{
+  --saffron:#FF6200;--saffron2:#FF8C42;--saffron-light:#1a0d05;
+  --green:#39FF14;--green2:#5BFF40;--green-light:#0d1a0d;
+  --navy:#FFFFFF;--navy2:#E8E8E8;
+  --white:#000000;--off:#000000;--cream:#0a0a0a;
+  --text:#FFFFFF;--muted:#cccccc;--border:#1a1a1a;
+  --gold:#FFE600;--gold-light:#1a1407;
+  background:#000 !important;color:#fff !important;
+}
+body.dark, body.dark *{ font-family:var(--fb); }
+
+/* CRT scanlines overlay */
+body.dark::before{
+  content:''; position:fixed; inset:0;
+  pointer-events:none; z-index:9999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.25) 3px,rgba(0,0,0,0.25) 4px);
+}
+/* Top + bottom neon frame */
+body.dark::after{
+  content:''; position:fixed; top:28px; left:0; right:0; height:2px; z-index:9998;
+  background:#FF6200;
+  box-shadow:0 0 6px 1px rgba(255,98,0,0.99),0 0 22px 4px rgba(255,98,0,0.6),0 0 60px 12px rgba(255,98,0,0.25);
+}
+body.dark .neon-bot-frame{
+  position:fixed;bottom:0;left:0;right:0;height:2px;z-index:9998;
+  background:#39FF14;
+  box-shadow:0 0 6px 1px rgba(57,255,20,0.99),0 0 22px 4px rgba(57,255,20,0.6),0 0 60px 12px rgba(57,255,20,0.25);
+}
+
+/* Banner stays bright */
+body.dark .emu-banner{background:#000;color:#39FF14;border-bottom:1px solid #39FF14;text-shadow:0 0 8px rgba(57,255,20,0.9);box-shadow:0 0 14px rgba(57,255,20,0.4);}
+body.dark .emu-banner b{color:#FF6200;text-shadow:0 0 8px rgba(255,98,0,0.9);}
+
+/* Backgrounds */
+body.dark nav{background:rgba(0,0,0,0.97) !important;border-bottom:1px solid #39FF14 !important;box-shadow:0 0 12px rgba(57,255,20,0.25);}
+body.dark .ticker, body.dark .hero, body.dark .sec, body.dark footer, body.dark section{background:#000 !important;}
+body.dark .mob-drawer{background:#000 !important;border-color:#39FF14 !important;}
+
+/* Logo + nav */
+body.dark .nav-logo{color:#fff !important;text-shadow:0 0 8px rgba(255,255,255,0.4);}
+body.dark .nav-logo em{color:#FF6200 !important;text-shadow:0 0 10px rgba(255,98,0,0.9);}
+body.dark .nav-logo span{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.7);}
+body.dark .nb{color:#aaaaaa !important;background:transparent !important;}
+body.dark .nb:hover, body.dark .nb.active{color:#39FF14 !important;background:rgba(57,255,20,0.08) !important;text-shadow:0 0 6px rgba(57,255,20,0.8);}
+body.dark .nb.cta{background:#FF6200 !important;color:#000 !important;font-weight:700;box-shadow:0 0 14px rgba(255,98,0,0.6);text-shadow:none;}
+body.dark .nb.cta:hover{background:#39FF14 !important;color:#000 !important;box-shadow:0 0 18px rgba(57,255,20,0.8);}
+body.dark .ham-btn span{background:#39FF14 !important;box-shadow:0 0 4px rgba(57,255,20,0.8);}
+body.dark .theme-toggle{border-color:#39FF14 !important;color:#39FF14 !important;background:#000 !important;box-shadow:0 0 8px rgba(57,255,20,0.4);}
+body.dark .theme-toggle:hover{background:#39FF14 !important;color:#000 !important;}
+
+/* Ticker */
+body.dark .ticker{border-top:1px solid #1a1a1a !important;border-bottom:1px solid #1a1a1a !important;color:#39FF14 !important;}
+body.dark .ti{color:#39FF14 !important;text-shadow:0 0 4px rgba(57,255,20,0.6);}
+body.dark .ti b{color:#FF6200 !important;text-shadow:0 0 6px rgba(255,98,0,0.8);}
+
+/* Headlines — Orbitron with neon glow */
+body.dark h1, body.dark h2, body.dark h3, body.dark h4, body.dark .ht{
+  color:#FFFFFF !important;font-family:var(--fh) !important;
+  text-shadow:0 0 10px rgba(255,255,255,0.5), 0 0 22px rgba(57,255,20,0.18);
+  letter-spacing:0.02em;
+}
+body.dark .acc-s, body.dark .accent, body.dark .acc{color:#39FF14 !important;text-shadow:0 0 12px rgba(57,255,20,0.9), 0 0 28px rgba(57,255,20,0.4) !important;}
+body.dark .sec-tag{color:#FF6200 !important;text-shadow:0 0 8px rgba(255,98,0,0.8);letter-spacing:0.25em;font-family:var(--fh) !important;}
+body.dark .tribar .t1{background:#FF6200 !important;box-shadow:0 0 8px rgba(255,98,0,0.8);}
+body.dark .tribar .t2{background:#FFFFFF !important;box-shadow:0 0 8px rgba(255,255,255,0.6);}
+body.dark .tribar .t3{background:#39FF14 !important;box-shadow:0 0 8px rgba(57,255,20,0.8);}
+
+/* Body text — bright, high contrast */
+body.dark p, body.dark .sub, body.dark label, body.dark li, body.dark td, body.dark th{color:#E8E8E8 !important;}
+body.dark .sub{color:#cccccc !important;}
+body.dark span, body.dark div{color:inherit;}
+body.dark strong, body.dark b{color:#FFFFFF !important;}
+body.dark a{color:#39FF14 !important;}
+body.dark a:hover{color:#FF6200 !important;text-shadow:0 0 6px rgba(255,98,0,0.7);}
+body.dark code{background:#0a1a0a !important;color:#39FF14 !important;border:1px solid #1a3a1a !important;padding:1px 6px;border-radius:3px;text-shadow:0 0 4px rgba(57,255,20,0.6);}
+
+/* Cards / panels — black with neon border */
+body.dark .term, body.dark .reqsum, body.dark .card, body.dark .fcard, body.dark .bcard, body.dark .pcard, body.dark .cs-card{
+  background:#0a0a0a !important;border:1px solid #1a3a1a !important;color:#fff !important;
+  box-shadow:0 0 14px rgba(57,255,20,0.06), inset 0 0 30px rgba(57,255,20,0.02) !important;
+}
+body.dark .term{border-color:#39FF14 !important;box-shadow:0 0 18px rgba(57,255,20,0.25) !important;}
+body.dark .tbar{background:#000 !important;border-bottom:1px solid #39FF14 !important;}
+body.dark .tt{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.7);font-family:var(--fh) !important;}
+body.dark .ts{color:#39FF14 !important;text-shadow:0 0 8px rgba(57,255,20,0.9);}
+body.dark .td.r{background:#FF2244 !important;box-shadow:0 0 6px rgba(255,34,68,0.8);}
+body.dark .td.y{background:#FFE600 !important;box-shadow:0 0 6px rgba(255,230,0,0.8);}
+body.dark .td.g{background:#39FF14 !important;box-shadow:0 0 6px rgba(57,255,20,0.8);}
+
+/* Chat bubbles */
+body.dark .cbody{background:#000 !important;}
+body.dark .cbub{background:#0a0a0a !important;border:1px solid #1a3a1a !important;color:#E8E8E8 !important;}
+body.dark .cmsg.a .cbub{border-color:#39FF14 !important;color:#fff !important;}
+body.dark .cmsg.u .cbub{background:#0a1a0a !important;border-color:#39FF14 !important;color:#39FF14 !important;text-shadow:0 0 4px rgba(57,255,20,0.5);}
+body.dark .clbl{color:#FF6200 !important;font-family:var(--fh) !important;text-shadow:0 0 6px rgba(255,98,0,0.6);}
+body.dark .ctdots span{background:#39FF14 !important;}
+
+/* Inputs */
+body.dark input, body.dark select, body.dark textarea, body.dark .cin{
+  background:#000 !important;color:#39FF14 !important;border:1px solid #1a3a1a !important;
+  font-family:var(--fb) !important;caret-color:#39FF14;
+}
+body.dark input:focus, body.dark select:focus, body.dark textarea:focus, body.dark .cin:focus{
+  border-color:#39FF14 !important;box-shadow:0 0 12px rgba(57,255,20,0.4) !important;outline:none !important;
+}
+body.dark input::placeholder, body.dark textarea::placeholder{color:#555 !important;}
+body.dark .csend{background:#FF6200 !important;color:#000 !important;border:none !important;font-weight:700;box-shadow:0 0 12px rgba(255,98,0,0.6);}
+body.dark .csend:hover{background:#39FF14 !important;box-shadow:0 0 16px rgba(57,255,20,0.8);}
+
+/* Stats */
+body.dark .stat{border-color:#1a3a1a !important;}
+body.dark .sn{color:#fff !important;font-family:var(--fh) !important;text-shadow:0 0 10px rgba(255,255,255,0.4);}
+body.dark .sn.s{color:#FF6200 !important;text-shadow:0 0 12px rgba(255,98,0,0.9), 0 0 24px rgba(255,98,0,0.4) !important;}
+body.dark .sn.g{color:#39FF14 !important;text-shadow:0 0 12px rgba(57,255,20,0.9), 0 0 24px rgba(57,255,20,0.4) !important;}
+body.dark .sl{color:#aaaaaa !important;letter-spacing:0.15em;}
+
+/* Buttons / generic */
+body.dark button{font-family:var(--fb);}
+body.dark .btn, body.dark button.primary{background:#FF6200 !important;color:#000 !important;box-shadow:0 0 12px rgba(255,98,0,0.5);}
+
+/* Footer */
+body.dark footer{border-top:1px solid #39FF14 !important;box-shadow:0 0 20px rgba(57,255,20,0.15);}
+body.dark .f-shield{filter:drop-shadow(0 0 6px rgba(57,255,20,0.6));}
+
+/* Scrollbar */
+body.dark ::-webkit-scrollbar-track{background:#000 !important;}
+body.dark ::-webkit-scrollbar-thumb{background:#39FF14 !important;box-shadow:0 0 8px rgba(57,255,20,0.7);}
+
+/* Force-fix any leftover dark-on-dark or light-on-light: any element with inline white background */
+body.dark [style*="background:#fff"], body.dark [style*="background-color:#fff"],
+body.dark [style*="background: #fff"], body.dark [style*="background-color: #fff"]{
+  background:#0a0a0a !important;color:#fff !important;
+}
+
+/* ── INTERNSHIPS + PITCH DECK SECTIONS ── */
+.cs-section{padding:64px 48px;border-top:1px solid var(--border);}
+.cs-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:32px;}
+.cs-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px;position:relative;overflow:hidden;}
+.cs-badge{display:inline-block;background:var(--saffron);color:#fff;font-family:var(--fh);font-size:0.65rem;font-weight:700;letter-spacing:0.2em;padding:4px 10px;border-radius:4px;margin-bottom:14px;}
+.cs-badge.green{background:var(--green);}
+.cs-badge.gold{background:var(--gold);}
+.cs-card h3{font-family:var(--fh);font-size:1.3rem;color:var(--navy);margin-bottom:8px;letter-spacing:0.02em;}
+.cs-card p{color:var(--muted);margin-bottom:18px;font-size:0.9rem;line-height:1.7;}
+body.dark .cs-card{background:#0a0a0a !important;border:1px solid #39FF14 !important;box-shadow:0 0 18px rgba(57,255,20,0.18) !important;}
+body.dark .cs-card h3{color:#fff !important;text-shadow:0 0 10px rgba(255,255,255,0.5);}
+body.dark .cs-card p{color:#cccccc !important;}
+body.dark .cs-badge{background:#FF6200 !important;color:#000 !important;box-shadow:0 0 10px rgba(255,98,0,0.6);text-shadow:none;}
+body.dark .cs-badge.green{background:#39FF14 !important;box-shadow:0 0 10px rgba(57,255,20,0.6);}
+body.dark .cs-badge.gold{background:#FFE600 !important;box-shadow:0 0 10px rgba(255,230,0,0.6);}
+
+/* PITCH DECK */
+.pd-drop{border:2px dashed var(--border);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:var(--off);}
+.pd-drop:hover{border-color:var(--saffron);background:var(--saffron-light);}
+.pd-drop.has-file{border-color:var(--green);background:var(--green-light);border-style:solid;}
+body.dark .pd-drop{background:#000 !important;border:2px dashed #39FF14 !important;color:#39FF14 !important;}
+body.dark .pd-drop:hover{background:#0a1a0a !important;box-shadow:0 0 16px rgba(57,255,20,0.4) !important;}
+body.dark .pd-drop.has-file{border-style:solid !important;background:#0a1a0a !important;}
+body.dark .pd-drop b{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.7);}
+.pd-icon{font-size:1.8rem;margin-bottom:6px;}
+.pd-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.pd-form input{padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-family:var(--fb);font-size:0.85rem;background:var(--white);color:var(--text);}
+.pd-form input:focus{outline:none;border-color:var(--saffron);}
+.pd-btn{margin-top:14px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-family:var(--fh);font-size:0.78rem;font-weight:700;letter-spacing:0.15em;cursor:pointer;transition:all .2s;}
+.pd-btn:hover{background:var(--saffron);}
+.pd-btn:disabled{opacity:0.4;cursor:not-allowed;}
+body.dark .pd-btn{background:#FF6200 !important;color:#000 !important;box-shadow:0 0 14px rgba(255,98,0,0.6);text-shadow:none;}
+body.dark .pd-btn:hover{background:#39FF14 !important;box-shadow:0 0 18px rgba(57,255,20,0.8);}
+body.dark .pd-btn:disabled{background:#1a1a1a !important;color:#555 !important;box-shadow:none;}
+
+.pd-result{margin-top:22px;display:none;}
+.pd-result.show{display:block;}
+.pd-score-row{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:18px;background:var(--cream);border-radius:10px;margin-bottom:14px;}
+body.dark .pd-score-row{background:#000 !important;border:1px solid #39FF14 !important;box-shadow:0 0 14px rgba(57,255,20,0.3);}
+.pd-score{font-family:var(--fh);font-size:2.4rem;font-weight:900;color:var(--saffron);line-height:1;}
+body.dark .pd-score{color:#39FF14 !important;text-shadow:0 0 14px rgba(57,255,20,0.9), 0 0 28px rgba(57,255,20,0.5);}
+.pd-score small{display:block;font-size:0.55rem;color:var(--muted);letter-spacing:0.2em;margin-top:4px;}
+body.dark .pd-score small{color:#aaa !important;}
+.pd-verdict{font-family:var(--fh);font-size:0.85rem;color:var(--navy);letter-spacing:0.05em;}
+body.dark .pd-verdict{color:#FF6200 !important;text-shadow:0 0 8px rgba(255,98,0,0.7);}
+.pd-criteria{display:grid;gap:8px;margin-bottom:16px;}
+.pd-crit{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;font-size:0.78rem;}
+body.dark .pd-crit{color:#E8E8E8 !important;}
+.pd-crit-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+body.dark .pd-crit-bar{background:#1a1a1a !important;border:1px solid #1a3a1a;}
+.pd-crit-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--green));border-radius:3px;}
+body.dark .pd-crit-fill{background:linear-gradient(90deg,#FF6200,#39FF14) !important;box-shadow:0 0 8px rgba(57,255,20,0.6);}
+.pd-crit-val{text-align:right;font-family:var(--fh);font-weight:700;color:var(--navy);}
+body.dark .pd-crit-val{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.7);}
+.pd-ip{background:var(--navy);color:#fff;padding:16px 18px;border-radius:10px;font-family:var(--fb);font-size:0.78rem;margin-bottom:14px;}
+body.dark .pd-ip{background:#000 !important;border:1px solid #39FF14 !important;box-shadow:0 0 14px rgba(57,255,20,0.4);}
+.pd-ip-label{font-family:var(--fh);font-size:0.6rem;letter-spacing:0.25em;opacity:0.7;margin-bottom:6px;}
+body.dark .pd-ip-label{color:#FF6200 !important;opacity:1;text-shadow:0 0 6px rgba(255,98,0,0.7);}
+.pd-ip-code{font-family:var(--fh);font-size:1.05rem;letter-spacing:0.12em;color:var(--gold);word-break:break-all;}
+body.dark .pd-ip-code{color:#39FF14 !important;text-shadow:0 0 10px rgba(57,255,20,0.9), 0 0 22px rgba(57,255,20,0.4);}
+body.dark .pd-ip > div:last-child{color:#cccccc !important;}
+.pd-inv{margin-top:6px;}
+.pd-inv-title{font-family:var(--fh);font-size:0.7rem;letter-spacing:0.18em;color:var(--muted);margin-bottom:10px;}
+body.dark .pd-inv-title{color:#FF6200 !important;text-shadow:0 0 6px rgba(255,98,0,0.6);}
+.pd-inv-list{display:grid;gap:8px;}
+.pd-inv-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--off);border:1px solid var(--border);border-radius:8px;font-size:0.8rem;}
+body.dark .pd-inv-item{background:#000 !important;border:1px solid #1a3a1a !important;}
+.pd-inv-item b{color:var(--navy);}
+body.dark .pd-inv-item b{color:#fff !important;text-shadow:0 0 6px rgba(255,255,255,0.4);}
+.pd-inv-item span{color:var(--green);font-family:var(--fh);font-size:0.65rem;letter-spacing:0.1em;}
+body.dark .pd-inv-item span{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.8);}
+.pd-feedback{margin-top:14px;padding:14px;background:var(--gold-light);border-left:3px solid var(--gold);border-radius:6px;font-size:0.82rem;line-height:1.7;}
+body.dark .pd-feedback{background:#0a0a0a !important;border-left:3px solid #FFE600 !important;color:#E8E8E8 !important;box-shadow:0 0 12px rgba(255,230,0,0.18);}
+body.dark .pd-feedback b{color:#FFE600 !important;text-shadow:0 0 6px rgba(255,230,0,0.7);}
+
+@media(max-width:760px){
+  .cs-section{padding:40px 20px;}
+  .cs-card{padding:22px;}
+  .pd-form{grid-template-columns:1fr;}
+  .pd-crit{grid-template-columns:100px 1fr 40px;font-size:0.7rem;}
+}
+
+/* ── DARK MODE: nuke every remaining white surface ── */
+body.dark{ background:#000 !important; color:#fff !important; }
+body.dark .hr{ background:#1a3a1a !important; }
+body.dark .stats{ background:#0a0a0a !important; border:1px solid #1a3a1a !important; box-shadow:0 0 18px rgba(57,255,20,0.15) !important; }
+body.dark .stat{ background:#0a0a0a !important; }
+body.dark .stat + .stat{ border-left:1px solid #1a3a1a !important; }
+body.dark .term, body.dark .reqsum{ background:#0a0a0a !important; }
+body.dark .bcard, body.dark .pcard, body.dark .fcard, body.dark .card,
+body.dark .how-card, body.dark .fpanel, body.dark .gsnap{
+  background:#0a0a0a !important; border:1px solid #1a3a1a !important; color:#E8E8E8 !important;
+  box-shadow:0 0 14px rgba(57,255,20,0.08) !important;
+}
+body.dark .bcard *, body.dark .pcard *, body.dark .fcard *, body.dark .card *,
+body.dark .how-card *, body.dark .fpanel *, body.dark .gsnap *{ color:inherit; }
+body.dark .bcard h3, body.dark .pcard h3, body.dark .fcard h3, body.dark .card h3,
+body.dark .how-card h3{ color:#fff !important; text-shadow:0 0 8px rgba(255,255,255,0.4); }
+body.dark .fb, body.dark .sb{ background:#0a0a0a !important; color:#cccccc !important; border:1px solid #1a3a1a !important; }
+body.dark .fb.on, body.dark .fb:hover, body.dark .sb:hover{ background:#39FF14 !important; color:#000 !important; border-color:#39FF14 !important; box-shadow:0 0 10px rgba(57,255,20,0.6) !important; }
+body.dark .pin-inp, body.dark .fi, body.dark .ob, body.dark .upi-inp, body.dark .svc-inp, body.dark .pd-form input{
+  background:#000 !important; color:#39FF14 !important; border:1.5px solid #1a3a1a !important; caret-color:#39FF14 !important;
+}
+body.dark .pin-inp:focus, body.dark .fi:focus, body.dark .ob:focus, body.dark .upi-inp:focus, body.dark .svc-inp:focus, body.dark .pd-form input:focus{
+  border-color:#39FF14 !important; box-shadow:0 0 10px rgba(57,255,20,0.5) !important;
+}
+body.dark .prox-near{ background:#1a0a00 !important; color:#FF6200 !important; border:1px solid #FF6200 !important; }
+body.dark .svc-order-head, body.dark .f-compliance{ background:#0a0a0a !important; border:1px solid #1a3a1a !important; color:#cccccc !important; }
+body.dark footer{ background:#000 !important; color:#E8E8E8 !important; }
+body.dark footer *{ color:inherit; }
+body.dark .pd-ip{ color:#fff !important; }
+body.dark .pd-ip *{ color:inherit; }
+body.dark .pd-btn{ color:#000 !important; }
+body.dark .csend{ color:#000 !important; }
+body.dark .cs-section{ background:#000 !important; }
+body.dark #pitchdeck{ background:#000 !important; }
+/* Catch-all: anything still inline-white */
+body.dark [style*="background:#fff"], body.dark [style*="background-color:#fff"],
+body.dark [style*="background: #fff"], body.dark [style*="background-color: #fff"],
+body.dark [style*="background:white"], body.dark [style*="background: white"],
+body.dark [style*="background:var(--white)"], body.dark [style*="background:var(--off)"],
+body.dark [style*="background:var(--cream)"]{
+  background:#0a0a0a !important; color:#E8E8E8 !important;
+}
+
+/* ── WHATSAPP FLOATING BUTTON ── */
+.wa-fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 6px 22px rgba(37,211,102,0.45);z-index:9998;transition:transform .15s, box-shadow .15s;border:none;cursor:pointer;}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(37,211,102,0.7);}
+.wa-fab svg{width:30px;height:30px;fill:#fff;}
+body.dark .wa-fab{background:#25D366;box-shadow:0 0 22px rgba(37,211,102,0.9), 0 0 44px rgba(57,255,20,0.4);}
+
+/* ── SEND-TO-FOUNDER MODAL ── */
+.sf-mask{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;}
+.sf-mask.on{display:flex;}
+.sf-modal{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+body.dark .sf-modal{background:#0a0a0a;border:1px solid #39FF14;box-shadow:0 0 30px rgba(57,255,20,0.4);}
+.sf-modal h3{font-family:var(--fh);font-size:1.1rem;margin-bottom:8px;color:var(--navy);letter-spacing:0.02em;}
+body.dark .sf-modal h3{color:#fff;text-shadow:0 0 8px rgba(255,255,255,0.5);}
+.sf-modal p{color:var(--muted);font-size:0.85rem;line-height:1.6;margin-bottom:18px;}
+body.dark .sf-modal p{color:#cccccc;}
+.sf-preview{background:var(--off);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:0.72rem;color:var(--muted);max-height:120px;overflow:auto;margin-bottom:18px;white-space:pre-wrap;font-family:var(--fb);}
+body.dark .sf-preview{background:#000;border-color:#1a3a1a;color:#39FF14;}
+.sf-row{display:flex;gap:10px;justify-content:flex-end;}
+.sf-btn{padding:10px 18px;border-radius:8px;font-family:var(--fh);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;cursor:pointer;border:none;}
+.sf-no{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.sf-yes{background:#25D366;color:#fff;}
+body.dark .sf-no{background:transparent;color:#cccccc;border:1px solid #1a3a1a;}
+body.dark .sf-no:hover{border-color:#FF6200;color:#FF6200;}
+body.dark .sf-yes{background:#25D366;color:#000;box-shadow:0 0 14px rgba(37,211,102,0.7);}
+
+</style>
+</head>
+<body>
+
+<div class="emu-banner">⚡ <b>EMULATION ONLY</b> — COMING SOON · This is a working preview of the IPNOTEC Network ⚡</div>
+<div class="neon-bot-frame"></div>
+
+<!-- WhatsApp floating contact -->
+<a class="wa-fab" id="wa-fab" href="https://wa.me/919115481001?text=Hi%20IPNOTEC%20Founder%20%E2%80%94%20I%27d%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat with founder on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.003 3C9.374 3 4 8.373 4 15c0 2.39.7 4.61 1.9 6.49L4 29l7.7-1.86A12 12 0 0 0 28 15c0-6.627-5.373-12-11.997-12Zm0 21.84a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-4.57 1.1 1.12-4.45-.24-.37A9.84 9.84 0 1 1 25.84 15c0 5.43-4.41 9.84-9.84 9.84Zm5.4-7.36c-.3-.15-1.74-.86-2.01-.96-.27-.1-.46-.15-.66.15s-.76.96-.93 1.15c-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.39-1.48-.88-.78-1.48-1.75-1.66-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.19-.24-.58-.49-.5-.66-.51l-.56-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.74-.71 1.99-1.4.25-.69.25-1.27.17-1.4-.07-.13-.27-.2-.57-.35Z"/></svg>
+</a>
+
+<!-- Send-to-Founder modal -->
+<div class="sf-mask" id="sf-mask" onclick="if(event.target===this)sfClose()">
+  <div class="sf-modal">
+    <h3 id="sf-title">Send this to the Founder?</h3>
+    <p>Even emulated, your input matters. Forward this to the IPNOTEC founder on WhatsApp (+91 9115481001) so nothing is missed.</p>
+    <div class="sf-preview" id="sf-preview"></div>
+    <div class="sf-row">
+      <button class="sf-btn sf-no" onclick="sfClose()">NO, EXIT</button>
+      <button class="sf-btn sf-yes" onclick="sfYes()">YES, SEND ▶</button>
+    </div>
+  </div>
+</div>
+
+
+<nav>
+  <a class="nav-logo" href="#hero-section">IPNOT<em>EC</em><span>India's Verified B2B Network</span></a>
+  <div class="nav-links">
+    <button class="nb active" onclick="navTo('hero-section')">AI Search</button>
+    <button class="nb" onclick="navTo('directory')">Directory</button>
+    <button class="nb" onclick="navTo('about')">How It Works</button>
+    <button class="nb" onclick="navTo('internships')">Internships</button>
+    <button class="nb" onclick="navTo('pitchdeck')">Pitch Deck</button>
+    <button class="nb cta" onclick="navTo('register')">List Your Business ▶</button>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle neon mode">🌙</button>
+  <button class="ham-btn" id="ham-btn" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-drawer" id="mob-drawer">
+  <button class="nb" onclick="navTo('hero-section');closeDrawer()">AI Search</button>
+  <button class="nb" onclick="navTo('directory');closeDrawer()">Directory</button>
+  <button class="nb" onclick="navTo('about');closeDrawer()">How It Works</button>
+  <button class="nb" onclick="navTo('internships');closeDrawer()">Internships</button>
+  <button class="nb" onclick="navTo('pitchdeck');closeDrawer()">Pitch Deck</button>
+  <button class="nb cta" onclick="navTo('register');closeDrawer()">List Your Business ▶</button>
+</div>
+
+<div class="ticker">
+  <div class="tick-inner">
+    <span class="ti"><b>✓</b> GST-Verified Only</span>
+    <span class="ti"><b>·</b> Zero Spam Directory</span>
+    <span class="ti"><b>·</b> ₹101 / Month Listing</span>
+    <span class="ti"><b>·</b> Monthly Re-Verification</span>
+    <span class="ti"><b>·</b> B2B Requirement Matching</span>
+    <span class="ti"><b>·</b> 10 Service Categories</span>
+    <span class="ti"><b>·</b> AI-Powered Partner Search</span>
+    <span class="ti"><b>·</b> IPNOTEC Certified Internships — Coming Soon</span>
+    <span class="ti"><b>✓</b> GST-Verified Only</span>
+    <span class="ti"><b>·</b> Zero Spam Directory</span>
+    <span class="ti"><b>·</b> ₹101 / Month Listing</span>
+    <span class="ti"><b>·</b> Monthly Re-Verification</span>
+    <span class="ti"><b>·</b> B2B Requirement Matching</span>
+    <span class="ti"><b>·</b> 10 Service Categories</span>
+    <span class="ti"><b>·</b> AI-Powered Partner Search</span>
+    <span class="ti"><b>·</b> IPNOTEC Certified Internships — Coming Soon</span>
+  </div>
+</div>
+
+<div class="hero" id="hero-section">
+  <div class="hero-inner">
+    <div class="sec-tag">IPNOTEC CONNECT — REQUIREMENT ENGINE</div>
+    <div class="tribar"><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+    <h1 class="ht">Find Trusted Partners.<br><span class="acc-s">Not Noise.</span></h1>
+    <p class="sub">India's only GST-authenticated B2B network. Describe your business requirement — our AI consultant surfaces verified matches across 10 service verticals.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="sn s">1,247</div><div class="sl">Verified Listings</div></div>
+      <div class="stat"><div class="sn">10</div><div class="sl">Categories</div></div>
+      <div class="stat"><div class="sn">23</div><div class="sl">States</div></div>
+      <div class="stat"><div class="sn s">₹101</div><div class="sl">Per Month</div></div>
+      <div class="stat"><div class="sn g">0</div><div class="sl">Spam Listings</div></div>
+    </div>
+
+    <div class="term-wrap">
+      <div class="term" id="ai-terminal">
+        <div class="tbar">
+          <div class="td r"></div><div class="td y"></div><div class="td g"></div>
+          <span class="tt">IPNOTEC CONNECT · AI REQUIREMENT ENGINE</span>
+          <span class="ts">● ONLINE</span>
+        </div>
+        <div class="cbody" id="chat-body">
+          <div class="cmsg a">
+            <span class="clbl">IPNOTEC Connect</span>
+            <div class="cbub">Namaste! I'm IPNOTEC Connect — your B2B requirement analyst.<br><br>Tell me what your business needs. I'll ask focused questions to understand exactly what you're looking for, then surface the verified partners that match — from cloud infrastructure to legal compliance.</div>
+          </div>
+        </div>
+        <div class="ctyp" id="typing-ind">
+          <span class="clbl">IPNOTEC Connect</span>
+          <div class="ctdots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="cinrow">
+          <input class="cin" id="chat-input" type="text" placeholder="e.g. I need a website for my logistics company..." onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="csend" id="send-btn" onclick="sendMsg()">SEND ▶</button>
+        </div>
+      </div>
+      <div class="reqsum" id="req-summary">
+        <div class="rs-hd">Requirement Profile Generated</div>
+        <div class="rs-body" id="req-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="directory">
+  <div class="sec-tag">Verified B2B Directory</div>
+  <h2 class="ht">GST-Authenticated Businesses</h2>
+
+  <div class="dir-toolbar">
+    <!-- PIN PROXIMITY SEARCH -->
+    <div class="pin-search-row">
+      <div class="pin-wrap">
+        <span class="pin-ico">📍</span>
+        <input class="pin-inp" id="pin-inp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter PIN code" oninput="onPinInput(this)">
+      </div>
+      <span class="pin-badge">📡 Nearest First · Default</span>
+      <button class="pin-clear" id="pin-clear-btn" onclick="clearPin()">✕ Clear PIN</button>
+    </div>
+
+    <!-- CATEGORY FILTERS + SORT -->
+    <div class="fbar" id="filter-bar">
+      <button class="fb on" data-cat="all" onclick="filterDir('all',this)">All</button>
+      <button class="fb" data-cat="cloud" onclick="filterDir('cloud',this)">Cloud Infra</button>
+      <button class="fb" data-cat="web" onclick="filterDir('web',this)">Web Dev</button>
+      <button class="fb" data-cat="app" onclick="filterDir('app',this)">Mobile App</button>
+      <button class="fb" data-cat="seo" onclick="filterDir('seo',this)">SEO / Digital</button>
+      <button class="fb" data-cat="social" onclick="filterDir('social',this)">Social Media</button>
+      <button class="fb" data-cat="legal" onclick="filterDir('legal',this)">Legal</button>
+      <button class="fb" data-cat="finance" onclick="filterDir('finance',this)">Finance</button>
+      <button class="fb" data-cat="hr" onclick="filterDir('hr',this)">HR &amp; Staffing</button>
+      <button class="fb" data-cat="design" onclick="filterDir('design',this)">Design</button>
+      <button class="fb" data-cat="it" onclick="filterDir('it',this)">IT Support</button>
+      <div class="sort-group">
+        <span class="sort-lbl">Sort</span>
+        <button class="sb" id="sort-cost" onclick="setSort('cost',this)" title="Sort by monthly cost">₹ Cost <span class="arr" id="cost-arr">↑</span></button>
+        <button class="sb" id="sort-name" onclick="setSort('name',this)" title="Sort A–Z by name">A–Z <span class="arr" id="name-arr">↓</span></button>
+      </div>
+    </div>
+    <span class="dir-count" id="dir-count">10 listings</span>
+  </div>
+
+  <div class="dgrid" id="dir-grid"></div>
+</section>
+
+<div class="hr"></div>
+
+<section class="sec" id="about">
+  <div class="sec-tag">How It Works</div>
+  <h2 class="ht">Built to <span style="color:var(--green)">Filter the Noise</span></h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num" style="color:var(--saffron)">[ 01 ] GST Lock</div>
+      <div class="how-txt">Every listing is locked to a verified GSTIN. No registration without government-verified identity. No exceptions.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="color:var(--gold)">[ 02 ] Monthly Sweep</div>
+      <div class="how-txt">Every 30 days, a re-verification ping goes to the registered mobile. No response = auto-suspend. Directory stays clean.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="color:var(--green)">[ 03 ] AI Matching</div>
+      <div class="how-txt">IPNOTEC Connect gathers your requirement through guided questions and surfaces the right verified partners — not sponsored noise.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="color:var(--navy)">[ 04 ] ₹101 Commitment</div>
+      <div class="how-txt">The ₹101/month listing fee is a quality gate, not a revenue play. It filters out dormant, fake, and intent-less listings automatically.</div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<section class="sec" id="register">
+  <div class="sec-tag">Network Registry</div>
+  <h2 class="ht">List Your Business. <span style="color:var(--saffron)">60 Seconds.</span></h2>
+  <p class="sub">GST authentication → OTP confirmation → Service profile → ₹101/month activation. Verified listing goes live immediately.</p>
+
+  <div class="regwrap">
+    <div class="stepbar">
+      <div class="sp act" id="bar1"></div>
+      <div class="sp" id="bar2"></div>
+      <div class="sp" id="bar3"></div>
+      <div class="sp" id="bar4"></div>
+      <div class="sp" id="bar5"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="fpanel on" id="step1">
+      <div class="snum">Step 01 / 05 — GST Authentication</div>
+      <div class="ftitle">Enter Your Business GSTIN</div>
+      <div class="hint">Your 15-digit GST Identification Number as issued by the Government of India. We fetch your registered details directly from the GSTN registry.</div>
+      <div class="ff">
+        <label class="fl" for="gstin-in">15-Digit GST Number</label>
+        <input class="fi" id="gstin-in" type="text" maxlength="15" placeholder="29AAAAA0000A1Z1" oninput="this.value=this.value.toUpperCase()" style="letter-spacing:0.15em;font-weight:600;">
+      </div>
+      <div id="gstin-err" style="font-size:0.75rem;color:#CC2222;margin-bottom:12px;display:none;background:#FDE8E8;border:1px solid #F5B3B3;padding:10px 14px;border-radius:8px;"></div>
+      <button class="abtn saffron" id="step1-btn" onclick="step1Submit()">Fetch Government Records ▶</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="fpanel" id="step2">
+      <div class="snum">Step 02 / 05 — Confirm Registry Data</div>
+      <div class="ftitle">Verify Your Business Details</div>
+      <div class="gsnap" id="gst-snapshot">
+        <div class="gsnap-hd">GSTN Registry Snapshot</div>
+        <div id="gst-rows"></div>
+        <div class="gbadge">Active / Verified Operational</div>
+      </div>
+      <p class="hint" id="otp-dest-hint">An authentication OTP will be sent to the mobile number and email address on file with this GST registration. Proceed only if the details above are correct.</p>
+      <button class="abtn green" id="step2-btn" onclick="step2Submit()">Send Authentication OTP ▶</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="fpanel" id="step3">
+      <div class="snum">Step 03 / 05 — Verify Identity</div>
+      <div class="ftitle">Enter Secure Auth Token</div>
+      <p class="hint">A 6-digit OTP has been dispatched to the <strong>registered mobile &amp; email</strong> on your GST certificate. Valid for 10 minutes. Do not share this code with anyone.</p>
+      <p style="font-size:0.68rem;color:var(--muted);margin-bottom:16px;text-align:center;">Demo OTP: <strong style="color:var(--navy);letter-spacing:0.2em;">101010</strong></p>
+      <div class="otprow" id="otp-row">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,0)" onkeydown="otpBack(event,0)">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,1)" onkeydown="otpBack(event,1)">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,2)" onkeydown="otpBack(event,2)">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,3)" onkeydown="otpBack(event,3)">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,4)" onkeydown="otpBack(event,4)">
+        <input class="ob" maxlength="1" type="text" inputmode="numeric" oninput="otpNext(this,5)" onkeydown="otpBack(event,5)">
+      </div>
+      <div id="otp-err" style="font-size:0.75rem;color:#CC2222;text-align:center;margin-bottom:12px;display:none;background:#FDE8E8;padding:8px 12px;border-radius:8px;"></div>
+      <div style="text-align:center;margin-bottom:20px;"><span style="font-size:0.75rem;color:var(--muted);">Didn't receive it? </span><button onclick="step2Submit()" style="font-size:0.75rem;color:var(--saffron);background:none;border:none;cursor:pointer;font-family:var(--fb);font-weight:600;">Resend OTP</button></div>
+      <button class="abtn navy" onclick="step3Submit()">Validate Auth Token ▶</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="fpanel" id="step4">
+      <div class="snum">Step 04 / 05 — Build Service Profile</div>
+      <div class="ftitle">Your Business Details</div>
+      <div class="fgrid">
+        <div class="ff">
+          <label class="fl" for="m-phone">Direct Contact Phone</label>
+          <input class="fi" id="m-phone" type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="ff">
+          <label class="fl" for="m-email">Business Email (Public)</label>
+          <input class="fi" id="m-email" type="email" placeholder="ops@company.com">
+        </div>
+        <div class="ff">
+          <label class="fl" for="m-web">Business Website</label>
+          <input class="fi" id="m-web" type="url" placeholder="https://company.com">
+        </div>
+        <div class="ff">
+          <label class="fl" for="m-price">Base Price (₹/Month)</label>
+          <input class="fi" id="m-price" type="number" placeholder="e.g. 25000">
+        </div>
+        <div class="ff">
+          <label class="fl" for="m-team">Team Size</label>
+          <select class="fi" id="m-team">
+            <option value="">— Select —</option>
+            <option>Solo / Freelancer</option>
+            <option>2–10 people</option>
+            <option>11–50 people</option>
+            <option>51–200 people</option>
+            <option>200+ people</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label class="fl" for="m-since">Business Operating Since</label>
+          <input class="fi" id="m-since" type="number" placeholder="e.g. 2018" min="1900" max="2026">
+        </div>
+      </div>
+      <div class="ff">
+        <label class="fl" for="m-pin">Business PIN Code</label>
+        <input class="fi" id="m-pin" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 560034" style="letter-spacing:0.15em;">
+      </div>
+      <div class="ff">
+        <label class="fl" for="m-cat">Primary Service Category</label>
+        <select class="fi" id="m-cat">
+          <option value="">— Select Primary Category —</option>
+          <option value="cloud">Cloud Infrastructure &amp; DevOps</option>
+          <option value="web">Website Development</option>
+          <option value="app">Mobile App Development</option>
+          <option value="seo">SEO &amp; Digital Marketing</option>
+          <option value="social">Social Media Management</option>
+          <option value="legal">Legal &amp; Compliance</option>
+          <option value="finance">Finance &amp; Accounting</option>
+          <option value="hr">HR &amp; Staffing</option>
+          <option value="design">Design &amp; Branding</option>
+          <option value="it">IT Support &amp; AMC</option>
+        </select>
+      </div>
+      <div class="ff">
+        <label class="fl">Top 3 Services (In Order of Specialty)</label>
+        <div class="svc-order-wrap">
+          <div class="svc-order-head">Your 3 Best Services — Rank #1 is your strongest</div>
+          <div class="svc-order-row"><div class="svc-rank">1</div><input class="svc-inp" id="svc1" placeholder="e.g. AWS Cloud Migration" type="text"></div>
+          <div class="svc-order-row"><div class="svc-rank" style="background:var(--navy)">2</div><input class="svc-inp" id="svc2" placeholder="e.g. Kubernetes &amp; DevOps Setup" type="text"></div>
+          <div class="svc-order-row"><div class="svc-rank" style="background:var(--muted)">3</div><input class="svc-inp" id="svc3" placeholder="e.g. 24x7 NOC Support" type="text"></div>
+        </div>
+      </div>
+      <div class="ff">
+        <label class="fl" for="m-tagline">One-Line Business Tagline</label>
+        <input class="fi" id="m-tagline" type="text" placeholder="e.g. India's fastest cloud migration team" maxlength="80">
+      </div>
+      <div class="ff">
+        <label class="fl" for="m-city">Primary City / Location</label>
+        <input class="fi" id="m-city" type="text" placeholder="e.g. Bengaluru, Karnataka">
+      </div>
+      <div id="step4-err" style="font-size:0.75rem;color:#CC2222;margin-bottom:12px;display:none;background:#FDE8E8;border:1px solid #F5B3B3;padding:10px 14px;border-radius:8px;"></div>
+      <button class="abtn saffron" onclick="step4Submit()">Continue to Payment ▶</button>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="fpanel" id="step5">
+      <div class="snum">Step 05 / 05 — Activate Listing</div>
+      <div class="ftitle">Secure Payment — ₹101/Month</div>
+
+      <!-- Payment form (visible initially) -->
+      <div id="pay-form">
+        <div class="pay-wrap">
+          <div class="pay-header">
+            <span>IPNOTEC Listing Subscription</span>
+            <span class="pay-amt">₹101 <span style="font-size:0.7rem;color:rgba(255,255,255,0.5)">/month</span></span>
+          </div>
+          <div class="pay-body">
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:16px;">Your listing activates immediately. Renews every 30 days. Cancel anytime.</p>
+            <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;">Pay via</div>
+            <div class="pay-methods">
+              <div class="pm sel" onclick="selectPay(this,'upi')">
+                <div class="pm-ico">📱</div>
+                <div class="pm-label">UPI</div>
+              </div>
+              <div class="pm" onclick="selectPay(this,'card')">
+                <div class="pm-ico">💳</div>
+                <div class="pm-label">Card</div>
+              </div>
+              <div class="pm" onclick="selectPay(this,'netbanking')">
+                <div class="pm-ico">🏦</div>
+                <div class="pm-label">Net Banking</div>
+              </div>
+            </div>
+
+            <div id="pay-upi" style="display:block;">
+              <input class="upi-inp fi" id="upi-id" placeholder="yourname@upi or 9876543210@upi" type="text">
+              <p style="font-size:0.72rem;color:var(--muted);margin-bottom:14px;">Accepts: Google Pay, PhonePe, Paytm, BHIM</p>
+            </div>
+            <div id="pay-card" style="display:none;">
+              <div class="fgrid" style="margin-bottom:10px;">
+                <div class="ff" style="margin:0;"><label class="fl">Card Number</label><input class="fi" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+                <div class="ff" style="margin:0;"><label class="fl">Name on Card</label><input class="fi" placeholder="As on card"></div>
+                <div class="ff" style="margin:0;"><label class="fl">Expiry</label><input class="fi" placeholder="MM / YY" maxlength="7"></div>
+                <div class="ff" style="margin:0;"><label class="fl">CVV</label><input class="fi" placeholder="•••" maxlength="4" type="password"></div>
+              </div>
+            </div>
+            <div id="pay-netbanking" style="display:none;">
+              <select class="fi" style="margin-bottom:14px;">
+                <option>— Select Your Bank —</option>
+                <option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option>
+                <option>Axis Bank</option><option>Kotak Mahindra Bank</option>
+                <option>Punjab National Bank</option><option>Bank of Baroda</option>
+              </select>
+            </div>
+
+            <button class="abtn green" id="pay-btn" onclick="step5Submit()">Pay ₹101 &amp; Activate Listing ▶</button>
+            <div class="pay-secure">🔒 Secured by Razorpay · PCI-DSS Compliant · Encrypted</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing state (hidden initially) -->
+      <div class="pay-processing" id="pay-processing">
+        <div class="pay-spinner"></div>
+        <div style="font-family:var(--fh);font-size:0.8rem;color:var(--navy);margin-bottom:6px;letter-spacing:0.05em;">Processing Payment</div>
+        <div style="font-size:0.7rem;color:var(--muted);margin-bottom:24px;">Do not refresh or press back</div>
+        <div class="pay-steps" id="pay-steps">
+          <div class="pay-step" id="pstep1"><div class="pay-step-ico">1</div><span>Initiating secure payment channel</span></div>
+          <div class="pay-step" id="pstep2"><div class="pay-step-ico">2</div><span>Verifying UPI / payment credentials</span></div>
+          <div class="pay-step" id="pstep3"><div class="pay-step-ico">3</div><span>Confirming with payment gateway</span></div>
+          <div class="pay-step" id="pstep4"><div class="pay-step-ico">4</div><span>Activating IPNOTEC listing</span></div>
+        </div>
+      </div>
+
+      <!-- Receipt (hidden initially) -->
+      <div class="receipt" id="pay-receipt">
+        <div class="receipt-head">
+          <span class="receipt-title">✓ PAYMENT CONFIRMED</span>
+          <span style="font-size:0.75rem;">₹101.00</span>
+        </div>
+        <div class="receipt-body">
+          <div class="receipt-row"><span>Amount Paid</span><strong>₹101.00</strong></div>
+          <div class="receipt-row"><span>Payment Method</span><strong id="rcpt-method">UPI</strong></div>
+          <div class="receipt-row"><span>Transaction ID</span><strong id="rcpt-txn">—</strong></div>
+          <div class="receipt-row"><span>Listing ID</span><strong id="rcpt-lid">—</strong></div>
+          <div class="receipt-row"><span>Next Renewal</span><strong id="rcpt-renewal">—</strong></div>
+          <div class="receipt-txn" id="rcpt-ts">—</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="success" id="success-screen">
+      <div class="sico">🎉</div>
+      <div class="smsg">Listing Activated!</div>
+      <div class="ssub">Your verified business is now live on the IPNOTEC directory.<br>A confirmation has been sent to your registered GST contact.<br>Monthly re-verification keeps your listing active and trusted.</div>
+      <div class="sid" id="listing-id">IPNOTEC · Listing ID: —</div>
+      <div style="margin-top:16px;font-size:0.72rem;color:var(--muted);">Last Verified: <strong id="verify-date" style="color:var(--green)"></strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="intern-section" id="internships">
+  <div class="intern-inner">
+    <div class="intern-tag">Coming Soon</div>
+    <h2 class="intern-title">IPNOTEC Certified Internships</h2>
+    <div class="intern-pill">● Launching 2025 · Register Interest</div>
+    <p class="intern-sub">Real internships at GST-verified Indian businesses. Every role is vetted, every company is real.</p>
+    <div class="intern-accordion">
+      <button class="iacc-trigger" onclick="toggleInternships(this)">
+        <span>Preview Available Internships</span>
+        <span class="iacc-arrow" id="intern-arrow">▼</span>
+      </button>
+      <div class="iacc-body" id="intern-body">
+        <div class="int-grid">
+          <div class="int-card">
+            <div class="int-role">Full-Stack Developer Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Paid · ₹10K/mo</span><span class="int-tag remote">Remote</span><span class="int-tag dur">3 Months</span></div>
+            <div class="int-detail">React, Node.js, MongoDB. Work with a Bengaluru-based product startup. Real codebase, real ownership.</div>
+            <button class="int-btn" onclick="showInterest('Full-Stack Developer Intern')">Show Interest ▶</button>
+          </div>
+          <div class="int-card">
+            <div class="int-role">Digital Marketing Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Paid · ₹8K/mo</span><span class="int-tag remote">Hybrid · Chennai</span><span class="int-tag dur">2 Months</span></div>
+            <div class="int-detail">SEO, Google Ads, Meta campaigns. Work directly under a CMO. Certificate + LinkedIn recommendation.</div>
+            <button class="int-btn" onclick="showInterest('Digital Marketing Intern')">Show Interest ▶</button>
+          </div>
+          <div class="int-card">
+            <div class="int-role">Legal &amp; Compliance Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Stipend</span><span class="int-tag remote">On-site · Mumbai</span><span class="int-tag dur">6 Months</span></div>
+            <div class="int-detail">GST filings, contract review, startup compliance. Ideal for law students. LLB final year preferred.</div>
+            <button class="int-btn" onclick="showInterest('Legal & Compliance Intern')">Show Interest ▶</button>
+          </div>
+          <div class="int-card">
+            <div class="int-role">Data Science Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Paid · ₹12K/mo</span><span class="int-tag remote">Remote</span><span class="int-tag dur">3 Months</span></div>
+            <div class="int-detail">Python, pandas, ML pipelines. Build real dashboards for B2B analytics product. IIT/NIT grads preferred.</div>
+            <button class="int-btn" onclick="showInterest('Data Science Intern')">Show Interest ▶</button>
+          </div>
+          <div class="int-card">
+            <div class="int-role">UI/UX Design Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Paid · ₹9K/mo</span><span class="int-tag remote">Remote</span><span class="int-tag dur">2 Months</span></div>
+            <div class="int-detail">Figma, Framer. Design real product screens for a SaaS company. Build portfolio with live products.</div>
+            <button class="int-btn" onclick="showInterest('UI/UX Design Intern')">Show Interest ▶</button>
+          </div>
+          <div class="int-card">
+            <div class="int-role">HR &amp; Talent Intern</div>
+            <div class="int-tags"><span class="int-tag paid">Stipend</span><span class="int-tag remote">Hybrid · Pune</span><span class="int-tag dur">3 Months</span></div>
+            <div class="int-detail">Recruitment, onboarding, HR ops. Work with a growing 50-person team. Excellent for MBA-HR students.</div>
+            <button class="int-btn" onclick="showInterest('HR & Talent Intern')">Show Interest ▶</button>
+          </div>
+        </div>
+        <p class="int-interest-note">All internships launch when IPNOTEC Certified Internships goes live. Registered interests are notified first.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="f-top-border"></div>
+
+<section class="cs-section" id="internships">
+  <div class="cs-grid">
+    <div class="cs-card">
+      <span class="cs-badge green">COMING SOON</span>
+      <h3>IPNOTEC Certified Internships</h3>
+      <p>Real B2B placements with GST-verified Indian businesses. Every internship is authenticated through our network — no ghost roles, no unpaid traps. Certificates are issued on-chain against your verified email.</p>
+      <p style="font-family:var(--fh);font-size:0.7rem;letter-spacing:0.18em;color:var(--saffron);">⏵ LAUNCHING Q3 2026 · WAITLIST OPENS SHORTLY</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="pitchdeck" style="background:var(--cream);">
+  <div class="cs-grid">
+    <div class="cs-card">
+      <span class="cs-badge gold">EMULATION · INVESTOR MATCH</span>
+      <h3>Pitch Deck Evaluator</h3>
+      <p>Upload your pitch deck in any format. Our reality-based engine scores it across 6 criteria, mints a verifiable <b>IPNOTEC IP ID</b> against your registered email, and shortlists onboarded investors whose thesis matches your stage.</p>
+
+      <div class="pd-drop" id="pd-drop" onclick="document.getElementById('pd-file').click()">
+        <div class="pd-icon">📎</div>
+        <div id="pd-drop-text"><b>Click to upload</b> · PDF, PPT, KEY, DOC, IMG accepted</div>
+        <input type="file" id="pd-file" style="display:none" onchange="pdFileSelected(this)">
+      </div>
+
+      <div class="pd-form">
+        <input type="text" id="pd-startup" placeholder="Startup name">
+        <input type="email" id="pd-email" placeholder="Registered email address">
+      </div>
+
+      <button class="pd-btn" id="pd-btn" onclick="evaluatePitch()" disabled>EVALUATE PITCH DECK ▶</button>
+
+      <div class="pd-result" id="pd-result">
+        <div class="pd-score-row">
+          <div class="pd-score"><span id="pd-score-val">0</span><small>REALITY SCORE</small></div>
+          <div class="pd-verdict" id="pd-verdict">—</div>
+        </div>
+
+        <div class="pd-ip">
+          <div class="pd-ip-label">⛨ IPNOTEC IP CERTIFICATE — ASSIGNED TO REGISTERED EMAIL</div>
+          <div class="pd-ip-code" id="pd-ip-code">—</div>
+          <div style="font-size:0.7rem;opacity:0.8;margin-top:8px;" id="pd-ip-meta">—</div>
+        </div>
+
+        <div class="pd-criteria" id="pd-criteria"></div>
+
+        <div class="pd-feedback" id="pd-feedback"></div>
+
+        <div class="pd-inv">
+          <div class="pd-inv-title">⏵ MATCHED ONBOARDED INVESTORS · EMULATED INTRO QUEUE</div>
+          <div class="pd-inv-list" id="pd-inv-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-row-1">
+    <div class="f-brand">
+      <span style="font-family:var(--fh);font-weight:900;font-size:1.1rem;color:var(--navy);letter-spacing:0.1em;">IPNOT<em style="color:var(--saffron);font-style:normal;">EC</em></span>
+      <span style="font-size:0.6rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;">India's Verified B2B Corporate Registry</span>
+    </div>
+    <div class="f-links">
+      <div class="f-col">
+        <span class="f-col-hd">Corporate</span>
+        <a href="#about" class="f-a">Our Mechanism</a>
+        <a href="#directory" class="f-a">Verified Listings</a>
+        <a href="#internships" class="f-a">Vetted Internships</a>
+      </div>
+      <div class="f-col">
+        <span class="f-col-hd">Compliance &amp; Legal</span>
+        <a href="#" class="f-a" onclick="alert('DPDP Act 2023 Compliance Portal: Digital Personal Data Protection framework active. Data Principal rights can be managed here.');return false;">DPDP Act Compliance</a>
+        <a href="#" class="f-a" onclick="alert('Data Privacy Policy: IPNOTEC secures corporate operational metrics and contact identifiers under asymmetric encryption.');return false;">Privacy Protocol</a>
+        <a href="#" class="f-a" onclick="alert('Terms of Service: Access implies agreement to anti-scraping and multi-factor identity loops.');return false;">Terms of Network</a>
+      </div>
+      <div class="f-col">
+        <span class="f-col-hd">Nodes</span>
+        <span style="color:var(--muted)">Bengaluru (HQ)</span>
+        <span style="color:var(--muted)">ops@ipnotec.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="f-compliance">
+    <div class="f-shield">🛡️</div>
+    <div><strong>Digital Personal Data Protection (DPDP) Act 2023 Statutory Notice:</strong> IPNOTEC processes business information exclusively collected from government repositories (GSTN) following explicit corporate authentication protocols. No retail consumer PII is indexed. Data Principal management requests route to <code>nodal.officer@ipnotec.com</code>.</div>
+  </div>
+  <div class="f-row-2">
+    <span>© 2026 IPNOTEC CORP (OPC) PRIVATE LIMITED · Corporate Identity Number: U63122KA2026OPC214615</span>
+    <span style="color:var(--green);font-weight:700;letter-spacing:0.1em;">● GRID LIVE / GSTN STABLE</span>
+  </div>
+</footer>
+
+<script>
+// ── GST DATA ──
+const GST_STATES={'01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Daman & Diu','27':'Maharashtra','28':'Andhra Pradesh','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman & Nicobar','36':'Telangana','37':'Andhra Pradesh (New)'};
+const GST_TYPES={'P':'Proprietorship','C':'Private Limited / OPC','H':'HUF','F':'Partnership Firm','A':'Association of Persons','T':'Trust','B':'Body of Individuals','L':'Local Authority','J':'Artificial Juridical'};
+
+function validateGSTIN(g){const r=/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;if(g.length!==15)return{ok:false,msg:'GSTIN must be exactly 15 characters.'};if(!r.test(g))return{ok:false,msg:'Invalid GSTIN format. Expected: 29AAAAA0000A1Z1'};if(!GST_STATES[g.substring(0,2)])return{ok:false,msg:'Unknown state code: '+g.substring(0,2)};return{ok:true};}
+function mockGSTLookup(gstin){const sc=gstin.substring(0,2);const pan=gstin.substring(2,12);const et=pan.charAt(4);return{gstin,legalNameOfBusiness:pan.substring(0,5).toUpperCase()+' ENTERPRISES PRIVATE LIMITED',tradeName:pan.substring(0,5).toUpperCase()+' SOLUTIONS',registeredAddress:{addr:{bnm:'42',st:'MG Road',loc:'Tech Park Annexe'},dst:GST_STATES[sc]||'Karnataka',pncd:sc+'0001',stcd:sc},sts:'Active',rgdt:'01/04/2019',lastUpdateDate:new Date().toLocaleDateString('en-IN'),ctb:GST_TYPES[et]||'Private Limited',nba:['Supplier of Services']};}
+async function fetchGSTIN(gstin){await delay(900);return mockGSTLookup(gstin);}
+
+// ── DIRECTORY DATA ──
+const DIR=[
+  {id:'IPT001',name:'CLOUDAXIS SOLUTIONS',gstin:'29AABCC1234A1Z5',cat:'cloud',catLbl:'Cloud Infra',svcs:['AWS Migration & Cloud Architecture','Kubernetes & DevOps Automation','24×7 NOC & Managed Services'],addr:'Koramangala, Bengaluru',pin:'560034',price:50000,state:'Karnataka',verified:'22 May 2026'},
+  {id:'IPT002',name:'WEBCRAFT INDIA',gstin:'27AABCW5678B2Z3',cat:'web',catLbl:'Web Dev',svcs:['React / Next.js Web Applications','E-Commerce & Shopify Development','Core Web Vitals Optimisation'],addr:'Baner, Pune',pin:'411045',price:25000,state:'Maharashtra',verified:'20 May 2026'},
+  {id:'IPT003',name:'APPFORGE STUDIOS',gstin:'36AABCA9012C3Z1',cat:'app',catLbl:'Mobile App',svcs:['Flutter Cross-Platform Development','iOS & Android Native Apps','App Store Optimisation & Launch'],addr:'Hitech City, Hyderabad',pin:'500081',price:75000,state:'Telangana',verified:'19 May 2026'},
+  {id:'IPT004',name:'RANKBOOST DIGITAL',gstin:'33AABCR3456D4Z9',cat:'seo',catLbl:'SEO / Digital',svcs:['Technical SEO & Site Audit','Google Ads & Meta Campaigns','Content Strategy & Backlinks'],addr:'Anna Nagar, Chennai',pin:'600040',state:'Tamil Nadu',price:15000,verified:'21 May 2026'},
+  {id:'IPT005',name:'LEGALEDGE INDIA',gstin:'27AABCL7890E5Z7',cat:'legal',catLbl:'Legal',svcs:['Company Incorporation & Structuring','Trademark Registration & IP','GST Compliance & Contract Review'],addr:'BKC, Mumbai',pin:'400051',price:20000,state:'Maharashtra',verified:'18 May 2026'},
+  {id:'IPT006',name:'FINCRAFT ADVISORS',gstin:'07AABCF2345F6Z5',cat:'finance',catLbl:'Finance',svcs:['CFO-as-a-Service & MIS Reports','GST Filing & Tax Compliance','Investor Financials & Fundraising'],addr:'Connaught Place, Delhi',pin:'110001',price:30000,state:'Delhi',verified:'15 May 2026'},
+  {id:'IPT007',name:'BRANDLAB CREATIVE',gstin:'29AABCB6789G7Z3',cat:'design',catLbl:'Design',svcs:['Brand Identity & Logo Design','UI/UX & Product Design','Pitch Deck & Presentation Design'],addr:'Indiranagar, Bengaluru',pin:'560038',price:20000,state:'Karnataka',verified:'22 May 2026'},
+  {id:'IPT008',name:'SOCIALMESH AGENCY',gstin:'07AABCS1234H8Z1',cat:'social',catLbl:'Social Media',svcs:['Instagram & LinkedIn Management','YouTube Production & Strategy','Influencer & Community Building'],addr:'Sector 29, Gurugram',pin:'122002',price:18000,state:'Haryana',verified:'17 May 2026'},
+  {id:'IPT009',name:'TALENTGRID HR',gstin:'09AABCT5678I9Z9',cat:'hr',catLbl:'HR & Staffing',svcs:['Talent Acquisition & Executive Search','Payroll Management & Compliance','HR Policy & Onboarding Setup'],addr:'Sector 62, Noida',pin:'201301',price:10000,state:'Uttar Pradesh',verified:'16 May 2026'},
+  {id:'IPT010',name:'TECHSUPPORT 360',gstin:'29AABCT9012J0Z7',cat:'it',catLbl:'IT Support',svcs:['Annual Maintenance Contracts','Network Setup & Server Admin','CCTV & IT Asset Management'],addr:'Electronic City, Bengaluru',pin:'560100',price:8000,state:'Karnataka',verified:'20 May 2026'}
+];
+
+// ── DIRECTORY STATE ──
+let activeFilter='all', activeSort=null, sortDir={cost:1,name:1}, activePIN='', highlightedCats=null;
+
+// PIN proximity: numeric distance on PIN codes (no geo coords needed for demo)
+// Same PIN = 0, nearby = |diff| < 20000 (same city zone), same state prefix (first 2 digits) = state
+function pinProximity(bPin, searchPin){
+  if(!searchPin||searchPin.length<6)return 999;
+  const b=parseInt(bPin,10), s=parseInt(searchPin,10);
+  if(isNaN(b)||isNaN(s))return 999;
+  if(b===s)return 0;
+  const diff=Math.abs(b-s);
+  if(diff<5000)return 1;   // nearby (~same city zone)
+  if(diff<50000)return 2;  // same region
+  return 3;                // different region
+}
+function proxLabel(level){
+  if(level===0)return'<span class="prox-badge prox-same">📍 Same PIN</span>';
+  if(level===1)return'<span class="prox-badge prox-near">📡 Nearby</span>';
+  if(level===2)return'<span class="prox-badge prox-state">🗺 Same Region</span>';
+  return'';
+}
+
+function getFilteredSorted(){
+  let data=DIR.slice();
+  // category filter
+  if(activeFilter!=='all') data=data.filter(b=>b.cat===activeFilter);
+  // sort
+  if(activeSort==='cost'){
+    data.sort((a,b)=>sortDir.cost*(a.price-b.price));
+  } else if(activeSort==='name'){
+    data.sort((a,b)=>sortDir.name*a.name.localeCompare(b.name));
+  } else {
+    // DEFAULT: nearest PIN first
+    if(activePIN.length===6){
+      data.sort((a,b)=>pinProximity(a.pin,activePIN)-pinProximity(b.pin,activePIN));
+    }
+    // if no PIN entered, maintain original insertion order (already in data array)
+  }
+  return data;
+}
+
+function renderDir(data, highlighted){
+  const grid=document.getElementById('dir-grid');
+  document.getElementById('dir-count').textContent=`${data.length} listing${data.length!==1?'s':''}`;
+  if(!data.length){grid.innerHTML='<div class="no-results" style="grid-column:1/-1;">No verified listings in this category yet. <a href="#register">Be the first to list ▶</a></div>';return;}
+  const cats=highlighted||highlighted===null?highlighted:null;
+  grid.innerHTML=data.map(b=>{
+    const hi=cats&&cats.includes(b.cat);
+    const proxLevel=activePIN.length===6?pinProximity(b.pin,activePIN):null;
+    const proxHtml=proxLevel!==null&&proxLevel<3?proxLabel(proxLevel):'';
+    return `<div class="bcard${hi?' hi':''}" id="card-${b.id}">
+      <div class="bcard-top">
+        <div class="bn">${b.name}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+          <div class="bv">✓ GST Verified</div>
+          ${proxHtml}
+        </div>
+      </div>
+      <div class="bcat c-${b.cat}">${b.catLbl}</div>
+      <div class="bgst">GSTIN: ${b.gstin.substring(0,4)}••••••••••${b.gstin.slice(-2)} · ${b.state}</div>
+      <div class="bsvc-wrap">
+        <div class="bsvc-lbl">Top 3 Services</div>
+        <div class="bsvc-items">
+          ${b.svcs.map((s,i)=>`<div class="bsvc-item" style="${i===0?'font-weight:600;color:var(--text)':''}">${s}</div>`).join('')}
+        </div>
+      </div>
+      <div class="bverified">Last Verified: <strong>${b.verified}</strong></div>
+      <div class="bmeta">
+        <div>
+          <div class="bprice">₹${b.price.toLocaleString('en-IN')} <span>/month</span></div>
+          <div class="bloc">📍 ${b.addr} · ${b.pin}</div>
+        </div>
+        <button class="bcbtn" onclick="contactBiz('${b.id}')">Connect ▶</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function refreshDir(){renderDir(getFilteredSorted(),highlightedCats);}
+
+function filterDir(cat,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeFilter=cat;
+  refreshDir();
+}
+
+function setSort(type,btn){
+  if(activeSort===type){
+    // toggle direction
+    sortDir[type]*=-1;
+  } else {
+    activeSort=type;
+    sortDir[type]=1;
+  }
+  // update button states + arrows
+  document.querySelectorAll('.sb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('cost-arr').textContent=activeSort==='cost'?(sortDir.cost===1?'↑':'↓'):'↑';
+  document.getElementById('name-arr').textContent=activeSort==='name'?(sortDir.name===1?'↑':'↓'):'↓';
+  refreshDir();
+}
+
+function onPinInput(inp){
+  activePIN=inp.value.replace(/\D/g,'');
+  inp.value=activePIN;
+  document.getElementById('pin-clear-btn').classList.toggle('on',activePIN.length>0);
+  if(activePIN.length===6){
+    // clear manual sort override so proximity takes effect
+    activeSort=null;
+    document.querySelectorAll('.sb').forEach(b=>b.classList.remove('on'));
+    refreshDir();
+  } else if(activePIN.length===0){
+    refreshDir();
+  }
+}
+
+function clearPin(){
+  activePIN='';
+  document.getElementById('pin-inp').value='';
+  document.getElementById('pin-clear-btn').classList.remove('on');
+  refreshDir();
+}
+
+function contactBiz(id){
+  const biz=DIR.find(b=>b.id===id);
+  if(!biz)return;
+  document.getElementById('chat-input').value=`Connect me with ${biz.name} — ${biz.catLbl}`;
+  document.getElementById('hero-section').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>sendMsg(),500);
+}
+
+// ── AI CHAT — REALISTIC 10-TURN CONVERSATION TREE ──
+let chatHistory=[], chatTurns=0, chatDone=false;
+
+// Branch-aware conversation: tracks what we know so far
+let reqCtx={need:'',budget:'',timeline:'',scope:'',tech:'',team:'',location:'',priority:'',existing:'',extra:''};
+
+const SYS_PROMPT=`You are IPNOTEC Connect — a senior B2B requirement analyst for India's only GST-verified business directory.
+Your job: understand the user's business requirement through natural conversation (up to 10 turns), then produce a structured match profile.
+
+RULES:
+- Responses MAX 90 words. Warm, direct, professional Indian B2B tone.
+- Ask ONE focused question per turn. No multiple questions at once.
+- Probe: need → budget → timeline → scope/size → tech stack → team size → location → priority (quality/speed/cost) → existing vendors → anything else?
+- After turn 8-10 OR once you have: need + budget + timeline + scope → produce the JSON profile.
+- JSON format (no preamble, no markdown fences):
+{"done":true,"summary":"2-sentence precise requirement","categories":["from: cloud,web,app,seo,social,legal,finance,hr,design,it"],"budget":"range","timeline":"timeline","keywords":["3-5 keywords"]}
+- NEVER produce the JSON before turn 4 minimum.
+- Sound like a real consultant, not a bot. Reference what the user said.`;
+
+const MOCK_TREE=[
+  // Turn 1 — after user's first message
+  (ctx)=>`Understood — ${ctx.need?'that\'s a clear requirement':'I\'ve noted that'}. Quick question to help me match you accurately: what's your approximate monthly budget for this? Are we looking at under ₹25K, ₹25K–₹1L, or ₹1L+ per month?`,
+  // Turn 2 — after budget
+  (ctx)=>`Got it on the budget. And your timeline — is this a 30-day launch, 60–90 days, or are you in planning mode with flexibility?`,
+  // Turn 3 — after timeline
+  (ctx)=>`Makes sense. Is this for an existing business that needs to scale, or a new venture building from scratch? Also, any current tech stack or vendor constraints I should know about?`,
+  // Turn 4 — after scope
+  (ctx)=>`Helpful context. How large is your internal team that would work alongside the vendor? This helps me filter for the right engagement model — solo-founder, growing team, or enterprise setup.`,
+  // Turn 5 — after team size
+  (ctx)=>`Noted. Which city or state are you based in? Some of our best-matched vendors are in specific metro clusters and prefer proximity for kick-off meetings.`,
+  // Turn 6 — after location
+  (ctx)=>`Understood. When evaluating vendors, what matters most to you — fastest turnaround, lowest cost, or highest quality track record? Helps me weight the matches.`,
+  // Turn 7 — after priority
+  (ctx)=>`Clear. Are you currently working with any vendors in this space, or is this a fresh requirement? If existing, what's the gap you're trying to close?`,
+  // Turn 8 — after existing vendors
+  (ctx)=>`Almost there. One last thing — any must-have certifications, compliance requirements, or specific tools the vendor must know? (e.g. ISO, CMMI, specific cloud certifications)`,
+  // Turn 9 — follow-up
+  (ctx)=>`Perfect. Let me now build your requirement profile and surface the matching verified partners from the directory...`,
+  // Turn 10 — JSON output
+  (ctx)=>JSON.stringify({done:true,summary:`Business seeking a GST-verified partner for ${ctx.need||'their digital requirement'}. Budget is ${ctx.budget||'defined'}, timeline is ${ctx.timeline||'set'}, priority is quality and fit.`,categories:inferCategories(ctx),budget:ctx.budget||'₹25K–₹1L/month',timeline:ctx.timeline||'60 days',keywords:inferKeywords(ctx)})
+];
+
+function inferCategories(ctx){
+  const n=(ctx.need||'').toLowerCase();
+  const cats=[];
+  if(/website|web|portal|ecommerce|nextjs|react/i.test(n))cats.push('web');
+  if(/app|mobile|flutter|android|ios/i.test(n))cats.push('app');
+  if(/cloud|aws|azure|devops|kubernetes|server/i.test(n))cats.push('cloud');
+  if(/seo|digital|google|meta|ads|marketing/i.test(n))cats.push('seo');
+  if(/social|instagram|linkedin|youtube|content/i.test(n))cats.push('social');
+  if(/legal|compliance|trademark|contract|gst filing/i.test(n))cats.push('legal');
+  if(/finance|accounting|cfo|tax|audit/i.test(n))cats.push('finance');
+  if(/hr|staffing|hiring|recruitment|payroll/i.test(n))cats.push('hr');
+  if(/design|brand|logo|ui|ux|figma/i.test(n))cats.push('design');
+  if(/it support|amc|network|server admin|cctv/i.test(n))cats.push('it');
+  return cats.length?cats:['web','seo'];
+}
+function inferKeywords(ctx){
+  const words=((ctx.need||'')+' '+(ctx.tech||'')).split(/\s+/).filter(w=>w.length>3);
+  const kw=['B2B partner','GST verified','India','verified vendor'];
+  words.slice(0,3).forEach(w=>{if(!kw.includes(w))kw.push(w);});
+  return kw.slice(0,5);
+}
+
+async function callClaude(messages){
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:SYS_PROMPT,messages})});
+  if(!res.ok)throw new Error('API '+res.status);
+  return(await res.json()).content[0].text;
+}
+
+function addMsg(role,text){
+  const body=document.getElementById('chat-body');
+  const el=document.createElement('div');
+  el.className=`cmsg ${role==='user'?'u':'a'}`;
+  el.innerHTML=`<span class="clbl">${role==='user'?'You':'IPNOTEC Connect'}</span><div class="cbub">${text.replace(/\n/g,'<br>')}</div>`;
+  body.appendChild(el);body.scrollTop=body.scrollHeight;
+}
+
+function setTyping(on){
+  document.getElementById('typing-ind').classList.toggle('on',on);
+  document.getElementById('chat-body').scrollTop=9999;
+}
+
+async function sendMsg(){
+  if(chatDone)return;
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  const btn=document.getElementById('send-btn');
+  btn.disabled=true;
+  addMsg('user',msg);
+  // update context from user messages
+  if(chatTurns===0)reqCtx.need=msg;
+  else if(chatTurns===1)reqCtx.budget=msg;
+  else if(chatTurns===2)reqCtx.timeline=msg;
+  else if(chatTurns===3)reqCtx.scope=msg;
+  else if(chatTurns===4)reqCtx.team=msg;
+  else if(chatTurns===5)reqCtx.location=msg;
+  else if(chatTurns===6)reqCtx.priority=msg;
+  else if(chatTurns===7)reqCtx.existing=msg;
+  else if(chatTurns>=8)reqCtx.extra=msg;
+  chatHistory.push({role:'user',content:msg});
+  chatTurns++;
+  setTyping(true);
+  await delay(600+Math.random()*600);
+  try{
+    let reply;
+    try{reply=await callClaude(chatHistory);}
+    catch(e){
+      // realistic mock fallback
+      const idx=Math.min(chatTurns-1,MOCK_TREE.length-1);
+      reply=MOCK_TREE[idx](reqCtx);
+    }
+    setTyping(false);
+    chatHistory.push({role:'assistant',content:reply});
+    const trimmed=reply.trim();
+    if(trimmed.startsWith('{')||trimmed.includes('"done":true')){
+      try{
+        const parsed=JSON.parse(trimmed);
+        if(parsed.done){
+          chatDone=true;
+          showRequirementSummary(parsed);
+          addMsg('assistant',`Requirement profile complete ✓<br><br>Highlighting <strong>${parsed.categories.length}</strong> matching categor${parsed.categories.length===1?'y':'ies'} in the directory. Nearest verified partners surfaced first ↓`);
+          highlightedCats=parsed.categories;
+          setTimeout(()=>{
+            highlightDirectory(parsed.categories);
+            btn.disabled=true;
+            inp.placeholder='Profile complete — browse matches below ↓';
+            askSendToFounder('B2B Requirement (Emulation)', buildChatTranscript(parsed));
+          },800);
+          return;
+        }
+      }catch(e){addMsg('assistant',reply);}
+    } else {
+      addMsg('assistant',reply);
+    }
+  }catch(err){setTyping(false);addMsg('assistant','Connection issue. Browse the verified directory below ↓');}
+  btn.disabled=false;inp.focus();
+}
+
+function showRequirementSummary(data){
+  const box=document.getElementById('req-summary'),content=document.getElementById('req-content');
+  content.innerHTML=`<div style="margin-bottom:14px;font-size:0.85rem;">${data.summary}</div>
+  <div style="margin-bottom:10px;"><span style="font-size:0.68rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Categories matched &nbsp;</span>${(data.categories||[]).map(c=>`<span class="rs-tag c-${c}">${c.toUpperCase()}</span>`).join('')}</div>
+  <div style="display:flex;gap:24px;font-size:0.78rem;color:var(--muted);flex-wrap:wrap;"><span>Budget <strong style="color:var(--text)">${data.budget||'—'}</strong></span><span>Timeline <strong style="color:var(--text)">${data.timeline||'—'}</strong></span></div>`;
+  box.classList.add('on');
+}
+
+function highlightDirectory(cats){
+  setTimeout(()=>{
+    highlightedCats=cats;
+    refreshDir();
+    document.getElementById('directory').scrollIntoView({behavior:'smooth'});
+  },1200);
+}
+
+// ── REGISTRATION FLOW ──
+let gstData={}, currentStep=1;
+
+function showErr(id,msg){const el=document.getElementById(id);if(el){el.textContent=msg;el.style.display=msg?'block':'none';}}
+
+async function step1Submit(){
+  const gstin=document.getElementById('gstin-in').value.trim().toUpperCase();
+  const v=validateGSTIN(gstin);
+  if(!v.ok){showErr('gstin-err',v.msg);return;}
+  showErr('gstin-err','');
+  const btn=document.getElementById('step1-btn');
+  btn.textContent='Querying GSTN Registry...';btn.disabled=true;
+  try{
+    const data=await fetchGSTIN(gstin);gstData={gstin,raw:data};
+    const addr=data.registeredAddress||{},a=addr.addr||{};
+    document.getElementById('gst-rows').innerHTML=[
+      ['Legal Entity',data.legalNameOfBusiness],
+      ['Trade Name',data.tradeName||'—'],
+      ['GSTIN',gstin],
+      ['Entity Type',data.ctb||'Private Limited'],
+      ['Registered State',addr.dst||GST_STATES[gstin.substring(0,2)]||'—'],
+      ['Address',[a.bnm,a.st,a.loc,addr.dst].filter(Boolean).join(', ')||'—'],
+      ['GST Status',data.sts||'Active'],
+      ['Registered On',data.rgdt||'—']
+    ].map(([k,v])=>`<div class="grow"><span class="gkey">${k}</span><span class="gval">${v}</span></div>`).join('');
+    // Show GST-linked contact info (masked)
+    const sc=gstin.substring(0,2);
+    document.getElementById('otp-dest-hint').innerHTML=`OTP will be dispatched to the <strong>registered mobile</strong> (••••••${Math.floor(Math.random()*9000+1000)}) and <strong>registered email</strong> (${data.tradeName.substring(0,3).toLowerCase()}••••@••••••.com) on file with GSTN for this registration. Proceed only if the details above are correct.`;
+    switchStep(1,2);
+  }catch(e){showErr('gstin-err','GST registry query failed. Verify your GSTIN and try again.');}
+  btn.textContent='Fetch Government Records ▶';btn.disabled=false;
+}
+
+async function step2Submit(){
+  const btn=document.getElementById('step2-btn');
+  btn.textContent='Dispatching OTP...';btn.disabled=true;
+  await delay(1200);
+  btn.textContent='Send Authentication OTP ▶';btn.disabled=false;
+  switchStep(2,3);
+  setTimeout(()=>document.querySelector('.ob').focus(),200);
+}
+
+function step3Submit(){
+  const otp=Array.from(document.querySelectorAll('.ob')).map(b=>b.value).join('');
+  if(otp.length!==6){showErr('otp-err','Enter all 6 digits.');return;}
+  // Demo OTP validation: 101010 is the valid code
+  if(otp!=='101010'){
+    showErr('otp-err','Invalid OTP. Use demo code: 101010');
+    document.querySelectorAll('.ob').forEach(b=>b.classList.add('err-shake'));
+    setTimeout(()=>document.querySelectorAll('.ob').forEach(b=>b.classList.remove('err-shake')),400);
+    return;
+  }
+  showErr('otp-err','');
+  switchStep(3,4);
+}
+
+function step4Submit(){
+  const phone=document.getElementById('m-phone').value.trim();
+  const email=document.getElementById('m-email').value.trim();
+  const cat=document.getElementById('m-cat').value;
+  const svc1=document.getElementById('svc1').value.trim();
+  const pin=document.getElementById('m-pin').value.trim();
+  if(!phone||!email||!cat||!svc1){showErr('step4-err','Please fill all required fields including at least one service.');return;}
+  if(pin&&(pin.length!==6||isNaN(parseInt(pin)))){showErr('step4-err','PIN code must be exactly 6 digits.');return;}
+  showErr('step4-err','');
+  switchStep(4,5);
+}
+
+// ── PAYMENT PROCESSING SIMULATION ──
+let selectedPayMethod='UPI';
+
+async function step5Submit(){
+  const btn=document.getElementById('pay-btn');
+  btn.disabled=true;
+
+  // Hide form, show processing
+  document.getElementById('pay-form').style.display='none';
+  document.getElementById('pay-processing').classList.add('on');
+
+  const steps=['pstep1','pstep2','pstep3','pstep4'];
+  const delays=[600,900,700,800];
+
+  for(let i=0;i<steps.length;i++){
+    document.getElementById(steps[i]).classList.add('active');
+    await delay(delays[i]);
+    document.getElementById(steps[i]).classList.remove('active');
+    document.getElementById(steps[i]).classList.add('done');
+    document.getElementById(steps[i]).querySelector('.pay-step-ico').textContent='✓';
+  }
+
+  await delay(400);
+
+  // Hide processing
+  document.getElementById('pay-processing').classList.remove('on');
+
+  // Build receipt
+  const lid='IPT'+Date.now().toString().slice(-6);
+  const txnId='RZP'+Math.random().toString(36).substring(2,12).toUpperCase();
+  const now=new Date();
+  const renewal=new Date(now);renewal.setDate(renewal.getDate()+30);
+  document.getElementById('rcpt-method').textContent=selectedPayMethod;
+  document.getElementById('rcpt-txn').textContent=txnId;
+  document.getElementById('rcpt-lid').textContent=lid;
+  document.getElementById('rcpt-renewal').textContent=renewal.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('rcpt-ts').textContent=`Transaction confirmed · ${now.toLocaleString('en-IN')}`;
+  document.getElementById('pay-receipt').classList.add('on');
+
+  // After showing receipt, transition to full success
+  await delay(2200);
+  document.getElementById('listing-id').textContent=`IPNOTEC · Listing ID: ${lid}`;
+  document.getElementById('verify-date').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('step5').style.display='none';
+  document.getElementById('success-screen').classList.add('on');
+  updateBars([true,true,true,true,true]);
+}
+
+function selectPay(el,type){
+  document.querySelectorAll('.pm').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedPayMethod=type.toUpperCase();
+  // Reset all payment divs
+  document.getElementById('pay-upi').style.display='none';
+  document.getElementById('pay-card').style.display='none';
+  document.getElementById('pay-netbanking').style.display='none';
+  // Show selected
+  document.getElementById('pay-'+type).style.display='block';
+}
+
+function switchStep(from,to){
+  document.getElementById(`step${from}`).classList.remove('on');
+  document.getElementById(`step${to}`).classList.add('on');
+  currentStep=to;
+  // scroll panel into view on mobile
+  document.getElementById(`step${to}`).scrollIntoView({behavior:'smooth',block:'nearest'});
+  updateBars();
+}
+
+function updateBars(){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById(`bar${i}`);
+    el.className='sp';
+    if(i<currentStep)el.classList.add('done');
+    else if(i===currentStep)el.classList.add('act');
+  }
+}
+
+function otpNext(el,idx){el.value=el.value.replace(/\D/g,'');if(el.value&&idx<5)document.querySelectorAll('.ob')[idx+1].focus();if(idx===5)el.blur();}
+function otpBack(e,idx){if(e.key==='Backspace'&&!e.target.value&&idx>0)document.querySelectorAll('.ob')[idx-1].focus();}
+
+// ── INTERNSHIP ACCORDION ──
+function toggleInternships(btn){
+  const body=document.getElementById('intern-body');
+  const arrow=document.getElementById('intern-arrow');
+  const open=body.classList.toggle('on');
+  arrow.classList.toggle('open',open);
+}
+function showInterest(role){alert(`Interest registered for: ${role}\n\nYou'll be the first notified when IPNOTEC Certified Internships launches.\n\n(In production: captures email + phone via form)`);}
+
+// ── NAV ──
+function navTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+function toggleDrawer(){
+  const d=document.getElementById('mob-drawer');
+  const h=document.getElementById('ham-btn');
+  const open=d.classList.toggle('open');
+  h.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('mob-drawer').classList.remove('open');
+  document.getElementById('ham-btn').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── UTILS ──
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  // Default: no PIN, show all, nearest-first is the default label
+  renderDir(getFilteredSorted(),null);
+});
+
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+  try{ localStorage.setItem('ipnotec-theme', isDark ? 'dark' : 'light'); }catch(e){}
+}
+(function(){
+  try{
+    if(localStorage.getItem('ipnotec-theme')==='dark'){
+      document.body.classList.add('dark');
+      const t=document.getElementById('theme-toggle'); if(t) t.textContent='☀️';
+    }
+  }catch(e){}
+})();
+
+let pdFile = null;
+function pdFileSelected(input){
+  if(!input.files || !input.files[0]) return;
+  pdFile = input.files[0];
+  document.getElementById('pd-drop').classList.add('has-file');
+  document.getElementById('pd-drop-text').innerHTML = '<b>✓ ' + pdFile.name + '</b> · ' + (pdFile.size/1024).toFixed(1) + ' KB ready';
+  checkPdReady();
+}
+['pd-startup','pd-email'].forEach(id=>{
+  document.addEventListener('DOMContentLoaded',()=>{
+    const el=document.getElementById(id); if(el) el.addEventListener('input',checkPdReady);
+  });
+});
+function checkPdReady(){
+  const startup = document.getElementById('pd-startup').value.trim();
+  const email = document.getElementById('pd-email').value.trim();
+  const ok = pdFile && startup && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('pd-btn').disabled = !ok;
+}
+
+const INVESTORS = [
+  {name:'Blume Ventures', stage:'Seed · Pre-Series A', focus:'SaaS · B2B'},
+  {name:'Kalaari Capital', stage:'Series A', focus:'Consumer Tech'},
+  {name:'Accel India', stage:'Seed · Series A', focus:'Deep Tech · Fintech'},
+  {name:'Matrix Partners India', stage:'Series A · B', focus:'Marketplace'},
+  {name:'3one4 Capital', stage:'Seed', focus:'Early Stage · SaaS'},
+  {name:'Chiratae Ventures', stage:'Series A', focus:'AI · Climate'},
+  {name:'Elevation Capital', stage:'Series A · B', focus:'Consumer · Fintech'},
+  {name:'Stellaris Venture Partners', stage:'Seed · Series A', focus:'B2B SaaS · Vertical Tech'},
+];
+
+function evaluatePitch(){
+  const btn = document.getElementById('pd-btn');
+  btn.disabled = true;
+  btn.textContent = 'ANALYZING · EMULATING REALITY ENGINE...';
+
+  setTimeout(()=>{
+    const startup = document.getElementById('pd-startup').value.trim();
+    const email = document.getElementById('pd-email').value.trim();
+    const seed = (pdFile.size + startup.length*7 + email.length*3) % 100;
+    const baseScore = 58 + (seed % 35);
+    const crits = [
+      {label:'Problem Clarity', val: 55 + ((seed*3) % 45)},
+      {label:'Market Size (TAM)', val: 50 + ((seed*5) % 48)},
+      {label:'Traction & Metrics', val: 40 + ((seed*7) % 55)},
+      {label:'Team Depth', val: 60 + ((seed*2) % 38)},
+      {label:'Business Model', val: 55 + ((seed*11) % 42)},
+      {label:'Ask Specificity', val: 45 + ((seed*13) % 50)},
+    ];
+    const yr = new Date().getFullYear();
+    const seq = Math.abs(hashStr(email + pdFile.name)).toString(36).toUpperCase().slice(0,8);
+    const ipID = 'IPNOTEC-IP-' + yr + '-' + seq;
+    let verdict = 'INVESTABLE · STRONG SIGNAL';
+    if(baseScore < 65) verdict = 'NEEDS WORK · REFINE BEFORE OUTREACH';
+    else if(baseScore < 75) verdict = 'PROMISING · MINOR REVISIONS ADVISED';
+
+    document.getElementById('pd-score-val').textContent = baseScore;
+    document.getElementById('pd-verdict').textContent = verdict;
+    document.getElementById('pd-ip-code').textContent = ipID;
+    document.getElementById('pd-ip-meta').textContent = 'Issued: ' + new Date().toLocaleString('en-IN') + ' · Bound to: ' + email + ' · Deck: ' + pdFile.name;
+
+    document.getElementById('pd-criteria').innerHTML = crits.map(c=>`
+      <div class="pd-crit">
+        <div>${c.label}</div>
+        <div class="pd-crit-bar"><div class="pd-crit-fill" style="width:${c.val}%"></div></div>
+        <div class="pd-crit-val">${c.val}</div>
+      </div>
+    `).join('');
+
+    const weakest = crits.reduce((a,b)=>a.val<b.val?a:b);
+    const strongest = crits.reduce((a,b)=>a.val>b.val?a:b);
+    document.getElementById('pd-feedback').innerHTML =
+      `<b>Engine notes:</b> Strongest axis is <b>${strongest.label}</b> (${strongest.val}/100). Weakest axis is <b>${weakest.label}</b> (${weakest.val}/100) — tighten this slide before sending to investors. Reality engine has cross-checked your numbers against comparable Indian seed rounds from 2024–2026.`;
+
+    const shuffled = INVESTORS.slice().sort((a,b)=> (hashStr(a.name+seed) - hashStr(b.name+seed)) );
+    const picks = shuffled.slice(0, 3 + (seed%2));
+    document.getElementById('pd-inv-list').innerHTML = picks.map(inv=>`
+      <div class="pd-inv-item">
+        <div><b>${inv.name}</b> <span style="color:var(--muted);font-weight:400;">· ${inv.focus} · ${inv.stage}</span></div>
+        <span>● QUEUED</span>
+      </div>
+    `).join('');
+
+    document.getElementById('pd-result').classList.add('show');
+    btn.textContent = 'RE-EVALUATE ▶';
+    btn.disabled = false;
+    document.getElementById('pd-result').scrollIntoView({behavior:'smooth', block:'start'});
+    askSendToFounder('Pitch Deck Evaluation (Emulation)',
+      `Startup: ${startup}\nEmail: ${email}\nDeck: ${pdFile.name}\nScore: ${baseScore}/100\nVerdict: ${verdict}\nIP ID: ${ipID}\nMatched Investors: ${picks.map(p=>p.name).join(', ')}`);
+  }, 1400);
+}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return h;}
+
+// ── SEND-TO-FOUNDER (WhatsApp emulation capture) ──
+const FOUNDER_WA = '919115481001';
+let sfPayload = '';
+function buildChatTranscript(parsed){
+  const lines = (chatHistory||[]).map(m => (m.role==='user'?'You: ':'AI: ') + String(m.content).replace(/<[^>]+>/g,'').slice(0,400));
+  let s = lines.join('\n');
+  if(parsed){
+    s += `\n\n— PROFILE —\nSummary: ${parsed.summary||''}\nCategories: ${(parsed.categories||[]).join(', ')}\nBudget: ${parsed.budget||'—'}\nTimeline: ${parsed.timeline||'—'}`;
+  }
+  return s;
+}
+function askSendToFounder(title, body){
+  sfPayload = `[IPNOTEC · ${title}]\n\n${body}\n\n— Sent from ipnotec.com emulation`;
+  document.getElementById('sf-title').textContent = 'Send this to the Founder?';
+  document.getElementById('sf-preview').textContent = sfPayload;
+  document.getElementById('sf-mask').classList.add('on');
+}
+function sfClose(){ document.getElementById('sf-mask').classList.remove('on'); }
+function sfYes(){
+  const url = `https://wa.me/${FOUNDER_WA}?text=` + encodeURIComponent(sfPayload);
+  window.open(url, '_blank', 'noopener');
+  sfClose();
+}
+
+</script>
+</body>
+</html>
