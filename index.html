@@ -402,11 +402,37 @@ footer{background:var(--white);padding:40px 48px;color:var(--text);font-size:0.7
   .sort-group{width:100%;justify-content:flex-end;}
 }
 
-/* ── EMULATION BANNER ── */
-.emu-banner{position:fixed;top:0;left:0;right:0;z-index:300;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));color:#fff;font-family:var(--fh);font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-align:center;padding:6px 12px;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,0.15);box-shadow:0 2px 8px rgba(255,105,20,0.25);}
+/* ── EMULATION BANNER (marquee) ── */
+.emu-banner{position:fixed;top:0;left:0;right:0;z-index:300;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));color:#fff;font-family:var(--fh);font-size:0.7rem;font-weight:700;letter-spacing:0.25em;padding:6px 0;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,0.15);box-shadow:0 2px 8px rgba(255,105,20,0.25);overflow:hidden;white-space:nowrap;}
+.emu-banner .emu-track{display:inline-block;padding-left:100%;animation:emuScroll 28s linear infinite;}
 .emu-banner b{color:#fff;}
+@keyframes emuScroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
 body{padding-top:28px;}
 nav{top:28px !important;}
+@media(max-width:760px){
+  .emu-banner{font-size:0.6rem;letter-spacing:0.18em;padding:5px 0;}
+  body{padding-top:24px;}
+  nav{top:24px !important;}
+}
+/* dark fix: filter pills (IT Support / HR & Staffing etc.) — were white on white */
+body.dark .fb{background:#000 !important;color:#39FF14 !important;border:1px solid #1a3a1a !important;}
+body.dark .sb{background:#000 !important;color:#fff !important;border:1px solid #1a3a1a !important;}
+/* dark fix: internships frame was using --navy (white in dark mode) */
+body.dark .intern-section{background:#000 !important;border-top:1px solid #1a3a1a;border-bottom:1px solid #1a3a1a;}
+body.dark .intern-tag{color:#39FF14 !important;text-shadow:0 0 6px rgba(57,255,20,0.5);}
+body.dark .intern-title{color:#fff !important;text-shadow:0 0 12px rgba(255,255,255,0.4);}
+body.dark .intern-pill{background:rgba(255,98,0,0.12) !important;border:1px solid #FF6200 !important;color:#FF6200 !important;text-shadow:0 0 6px rgba(255,98,0,0.5);}
+body.dark .intern-sub{color:#cccccc !important;}
+body.dark .iacc-trigger{background:#0a0a0a !important;color:#fff !important;border-bottom:1px solid #1a3a1a !important;}
+body.dark .iacc-trigger:hover{background:#101a10 !important;}
+body.dark .iacc-body{background:#000 !important;}
+body.dark .int-card{background:#0a0a0a !important;border:1px solid #1a3a1a !important;box-shadow:0 0 14px rgba(57,255,20,0.08);}
+body.dark .int-role{color:#fff !important;text-shadow:0 0 8px rgba(255,255,255,0.35);}
+body.dark .int-detail{color:#cccccc !important;}
+body.dark .int-interest-note{color:#888 !important;}
+body.dark .intern-accordion{border:1px solid #1a3a1a;border-radius:10px;overflow:hidden;}
+
+
 
 /* ── DARK MODE TOGGLE BUTTON ── */
 .theme-toggle{background:transparent;border:1px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:0.95rem;margin-left:8px;transition:all .2s;}
@@ -705,7 +731,7 @@ body.dark .sf-yes{background:#25D366;color:#000;box-shadow:0 0 14px rgba(37,211,
 </head>
 <body>
 
-<div class="emu-banner">⚡ <b>EMULATION ONLY</b> — COMING SOON · This is a working preview of the IPNOTEC Network ⚡</div>
+<div class="emu-banner"><span class="emu-track">⚡ <b>EMULATION ONLY</b> — COMING SOON · This is a working preview of the IPNOTEC Network · ⚡ <b>EMULATION ONLY</b> — COMING SOON · This is a working preview of the IPNOTEC Network · ⚡ <b>EMULATION ONLY</b> — COMING SOON · This is a working preview of the IPNOTEC Network ·&nbsp;&nbsp;&nbsp;</span></div>
 <div class="neon-bot-frame"></div>
 
 <!-- WhatsApp floating contact -->
@@ -1122,10 +1148,10 @@ body.dark .sf-yes{background:#25D366;color:#000;box-shadow:0 0 14px rgba(37,211,
 
 <div class="intern-section" id="internships">
   <div class="intern-inner">
-    <div class="intern-tag">Coming Soon</div>
+    <div class="intern-tag">Coming Soon · Launching Q3 2026</div>
     <h2 class="intern-title">IPNOTEC Certified Internships</h2>
-    <div class="intern-pill">● Launching 2025 · Register Interest</div>
-    <p class="intern-sub">Real internships at GST-verified Indian businesses. Every role is vetted, every company is real.</p>
+    <div class="intern-pill">● Launching 2025 · Register Interest · Waitlist Open</div>
+    <p class="intern-sub">Real B2B placements with GST-verified Indian businesses. Every internship is authenticated through our network — no ghost roles, no unpaid traps. Certificates are issued on-chain against your verified email.</p>
     <div class="intern-accordion">
       <button class="iacc-trigger" onclick="toggleInternships(this)">
         <span>Preview Available Internships</span>
@@ -1178,16 +1204,6 @@ body.dark .sf-yes{background:#25D366;color:#000;box-shadow:0 0 14px rgba(37,211,
 
 <div class="f-top-border"></div>
 
-<section class="cs-section" id="internships">
-  <div class="cs-grid">
-    <div class="cs-card">
-      <span class="cs-badge green">COMING SOON</span>
-      <h3>IPNOTEC Certified Internships</h3>
-      <p>Real B2B placements with GST-verified Indian businesses. Every internship is authenticated through our network — no ghost roles, no unpaid traps. Certificates are issued on-chain against your verified email.</p>
-      <p style="font-family:var(--fh);font-size:0.7rem;letter-spacing:0.18em;color:var(--saffron);">⏵ LAUNCHING Q3 2026 · WAITLIST OPENS SHORTLY</p>
-    </div>
-  </div>
-</section>
 
 <section class="cs-section" id="pitchdeck" style="background:var(--cream);">
   <div class="cs-grid">
